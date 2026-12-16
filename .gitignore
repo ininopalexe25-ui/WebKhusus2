@@ -1,0 +1,17 @@
+# Dependencies & local caches
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment secrets (NEVER commit DATABASE_URL or ADMIN_SECRET)
+.env
+.env.local
+.env.*.local
+
+# Private raw source files (optimized EXIF-stripped web photos live in assets/images/nanda/)
+Foto/
+Perintah 1.docx
+*.docx
+.~lock.*

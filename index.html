@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Note — for Nanda</title>
+  <meta name="description" content="A Little Note for Nanda — Beberapa kata maaf, terima kasih, apresiasi, dan doa terbaik untuk Nanda." />
+  <meta name="theme-color" content="#1A1411" />
+  <meta property="og:title" content="A Little Note — for Nanda" />
+  <meta property="og:description" content="Some words of apology, gratitude, and good wishes — specially written for Nanda." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <noscript>
+    <style>
+      #opening { display: none !important; }
+      body.is-locked { overflow: auto !important; }
+      .topbar { opacity: 1 !important; pointer-events: auto !important; transform: none !important; }
+      [data-reveal], [data-enter], .split-word-inner, .scrub-word { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .signature-script { clip-path: none !important; }
+      .cursor-halo, .music-player, .chapter-rail { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-locked">
+
+  <!-- =========================================================
+       OPENING SCREEN OVERLAY — CANDLELIT WALNUT DESK & ENVELOPE
+       ========================================================= -->
+  <div id="opening" class="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+    <canvas id="opening-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="opening-vignette" aria-hidden="true"></div>
+    <!-- Delicate Antique Brass Corner Filigree Frame -->
+    <div class="opening-ornament-frame" aria-hidden="true">
+      <svg class="corner-etch corner-etch-tl" viewBox="0 0 80 80" fill="none">
+        <path d="M4 76V16C4 9.37 9.37 4 16 4H76" stroke="currentColor" stroke-width="1" />
+        <path d="M12 60V20C12 15.58 15.58 12 20 12H60" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.55" />
+        <circle cx="16" cy="16" r="2" fill="currentColor" />
+      </svg>
+      <svg class="corner-etch corner-etch-br" viewBox="0 0 80 80" fill="none">
+        <path d="M76 4V64C76 70.63 70.63 76 64 76H4" stroke="currentColor" stroke-width="1" />
+        <path d="M68 20V60C68 64.42 64.42 68 60 68H20" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.55" />
+        <circle cx="64" cy="64" r="2" fill="currentColor" />
+      </svg>
+    </div>
+
+    <div class="opening-inner">
+      <div class="opening-meta">
+        <span class="meta-line" aria-hidden="true"></span>
+        <p class="opening-brand">FOR NANDA</p>
+        <span class="meta-line" aria-hidden="true"></span>
+      </div>
+
+      <div class="opening-heading">
+        <p id="opening-title" class="opening-title">A Little Note</p>
+        <p class="opening-recipient">Khusus untukmu, Nanda.</p>
+      </div>
+
+      <div class="envelope-stage" id="envelope-stage" aria-hidden="true">
+        <div class="envelope-halo"></div>
+        <div class="envelope" id="opening-envelope">
+          <div class="envelope-back">
+            <div class="envelope-liner"></div>
+          </div>
+
+          <div class="envelope-letter">
+            <span class="envelope-letter-rule"></span>
+            <span class="envelope-letter-title">Dear Nanda</span>
+            <span class="envelope-letter-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="envelope-letter-from">A Little Note</span>
+          </div>
+
+          <div class="envelope-front">
+            <div class="envelope-fold envelope-fold-left"></div>
+            <div class="envelope-fold envelope-fold-right"></div>
+            <div class="envelope-fold-bottom-wrap">
+              <div class="envelope-fold envelope-fold-bottom"></div>
+            </div>
+            <div class="envelope-postmark">
+              <span class="env-stamp">N</span>
+              <span class="env-waves"></span>
+            </div>
+          </div>
+
+          <div class="envelope-flap" id="envelope-flap">
+            <div class="envelope-flap-shape"></div>
+          </div>
+
+          <div class="envelope-seal" id="envelope-seal">
+            <span class="seal-sheen"></span>
+            <span class="seal-letter">N</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="opening-quote">&ldquo;Sometimes, simple words carry the deepest meaning.&rdquo;</p>
+
+      <div class="opening-cta-wrap">
+        <button type="button" id="open-note-btn" class="btn-open" data-magnetic>
+          <span class="btn-fill" aria-hidden="true"></span>
+          <span class="btn-label">Open This Note</span>
+        </button>
+        <p class="opening-sound-hint">
+          <span class="sound-hint-icon" data-icon="music" aria-hidden="true"></span>
+          <span>Lebih nyaman dibaca dengan suara menyala</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADAPTIVE FIXED TOP BAR & EDITORIAL MENU OVERLAY
+       ========================================================= -->
+  <header class="topbar" id="topbar" data-theme="dark">
+    <div class="progress-bar" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="topbar-inner">
+      <a href="#home" class="brand-wordmark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>FOR NANDA</span>
+      </a>
+
+      <div class="section-indicator-wrap" aria-live="polite">
+        <span class="section-indicator" id="section-indicator">A Little Note</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-picker" id="mode-picker">
+          <button
+            type="button"
+            id="mode-toggle"
+            class="mode-btn"
+            aria-expanded="false"
+            aria-controls="mode-popover"
+            aria-label="Pilih mode suasana tampilan"
+            title="Pilih suasana warna"
+          >
+            <span class="mode-swatch-dot" id="mode-active-dot" aria-hidden="true"></span>
+            <span class="mode-icon" data-icon="palette" aria-hidden="true"></span>
+            <span class="mode-btn-label" id="mode-btn-label">Atelier</span>
+          </button>
+
+          <div id="mode-popover" class="mode-popover" role="menu" aria-label="Pilihan mode tampilan" hidden>
+            <p class="mode-popover-title">Suasana Tampilan</p>
+            <button type="button" class="mode-option is-active" role="menuitemradio" aria-checked="true" data-mode-choice="atelier">
+              <span class="mode-option-swatches" aria-hidden="true">
+                <i style="background:#1A1411"></i><i style="background:#EDE1D1"></i><i style="background:#1F2A24"></i>
+              </span>
+              <span class="mode-option-info">
+                <strong>Atelier</strong>
+                <small>Editorial hangat berlapis</small>
+              </span>
+            </button>
+            <button type="button" class="mode-option" role="menuitemradio" aria-checked="false" data-mode-choice="midnight">
+              <span class="mode-option-swatches" aria-hidden="true">
+                <i style="background:#140F0C"></i><i style="background:#231B16"></i><i style="background:#D4A373"></i>
+              </span>
+              <span class="mode-option-info">
+                <strong>Malam</strong>
+                <small>Lilin tenang &amp; kayu gelap</small>
+              </span>
+            </button>
+            <button type="button" class="mode-option" role="menuitemradio" aria-checked="false" data-mode-choice="senja">
+              <span class="mode-option-swatches" aria-hidden="true">
+                <i style="background:#2E1B19"></i><i style="background:#F3DDD1"></i><i style="background:#C97654"></i>
+              </span>
+              <span class="mode-option-info">
+                <strong>Senja</strong>
+                <small>Terakota hangat &amp; emas</small>
+              </span>
+            </button>
+            <button type="button" class="mode-option" role="menuitemradio" aria-checked="false" data-mode-choice="botanical">
+              <span class="mode-option-swatches" aria-hidden="true">
+                <i style="background:#16221C"></i><i style="background:#E8EFE6"></i><i style="background:#BFA37A"></i>
+              </span>
+              <span class="mode-option-info">
+                <strong>Botanical</strong>
+                <small>Hutan teduh &amp; linen segar</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-btn"
+          data-magnetic
+          aria-expanded="false"
+          aria-controls="nav-overlay"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="menu-btn-label">Menu</span>
+          <span class="menu-btn-icon" data-icon="menu" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="nav-overlay" class="nav-overlay" aria-label="Navigasi surat" hidden>
+    <div class="nav-overlay-header">
+      <span class="brand-wordmark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>FOR NANDA</span>
+      </span>
+      <button type="button" id="menu-close" class="menu-btn" aria-label="Tutup menu navigasi">
+        <span class="menu-btn-label">Tutup</span>
+        <span class="menu-btn-icon" data-icon="x" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="nav-overlay-body">
+      <div class="nav-overlay-intro">
+        <p class="eyebrow">Daftar Bagian</p>
+        <p class="nav-overlay-caption">Pilih bagian surat untuk Nanda yang ingin dibaca.</p>
+      </div>
+
+      <ol class="nav-list">
+        <li style="--idx: 0"><a href="#home" class="nav-link"><span class="nav-num">00</span><span class="nav-name">Awal</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 1"><a href="#apology" class="nav-link"><span class="nav-num">01</span><span class="nav-name">Apology</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 2"><a href="#gratitude" class="nav-link"><span class="nav-num">02</span><span class="nav-name">Gratitude</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 3"><a href="#personality" class="nav-link"><span class="nav-num">03</span><span class="nav-name">Personality</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 4"><a href="#talents" class="nav-link"><span class="nav-num">04</span><span class="nav-name">Talents &amp; Skills</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 5"><a href="#superpower" class="nav-link"><span class="nav-num">05</span><span class="nav-name">Superpower</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 6"><a href="#keep-going" class="nav-link"><span class="nav-num">06</span><span class="nav-name">Keep Going</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 7"><a href="#open-when" class="nav-link"><span class="nav-num">&#10022;</span><span class="nav-name">Open When</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 8"><a href="#wishes" class="nav-link"><span class="nav-num">07</span><span class="nav-name">Best Wishes</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li style="--idx: 9"><a href="#final" class="nav-link"><span class="nav-num">08</span><span class="nav-name">One Last Note</span><span class="nav-arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- FLOATING CHAPTER DOT RAIL (Desktop Only) -->
+  <aside class="chapter-rail" id="chapter-rail" data-theme="dark" aria-label="Navigasi cepat bab">
+    <a href="#home" class="rail-dot is-active" data-rail-target="home" aria-label="Awal"><span class="rail-tooltip">Awal</span></a>
+    <a href="#apology" class="rail-dot" data-rail-target="apology" aria-label="01 Apology"><span class="rail-tooltip">01 Apology</span></a>
+    <a href="#gratitude" class="rail-dot" data-rail-target="gratitude" aria-label="02 Gratitude"><span class="rail-tooltip">02 Gratitude</span></a>
+    <a href="#personality" class="rail-dot" data-rail-target="personality" aria-label="03 Personality"><span class="rail-tooltip">03 Personality</span></a>
+    <a href="#talents" class="rail-dot" data-rail-target="talents" aria-label="04 Talents"><span class="rail-tooltip">04 Talents</span></a>
+    <a href="#superpower" class="rail-dot" data-rail-target="superpower" aria-label="05 Superpower"><span class="rail-tooltip">05 Superpower</span></a>
+    <a href="#keep-going" class="rail-dot" data-rail-target="keep-going" aria-label="06 Keep Going"><span class="rail-tooltip">06 Keep Going</span></a>
+    <a href="#open-when" class="rail-dot" data-rail-target="open-when" aria-label="Open When"><span class="rail-tooltip">Open When</span></a>
+    <a href="#wishes" class="rail-dot" data-rail-target="wishes" aria-label="07 Best Wishes"><span class="rail-tooltip">07 Best Wishes</span></a>
+    <a href="#final" class="rail-dot" data-rail-target="final" aria-label="08 One Last Note"><span class="rail-tooltip">08 One Last Note</span></a>
+  </aside>
+
+  <!-- =========================================================
+       MAIN EDITORIAL LETTER JOURNEY FOR NANDA
+       ========================================================= -->
+  <main id="main-content">
+
+    <!-- HERO — LUXURY COLLECTOR'S EDITION COVER WITH ARCHED EDITORIAL PHOTOGRAPHY -->
+    <section id="home" class="section section-hero" data-theme="dark" data-section-label="A Little Note">
+      <canvas id="hero-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="hero-monogram-bg" data-parallax="0.14" aria-hidden="true">N</div>
+      <div class="hero-frame" aria-hidden="true">
+        <span class="frame-mark frame-mark-tl">ED. 01 &middot; KEEPSAKE</span>
+        <span class="frame-mark frame-mark-tr">FOR NANDA</span>
+        <span class="frame-mark frame-mark-bl">PERSONAL LETTER</span>
+        <span class="frame-mark frame-mark-br">2026</span>
+      </div>
+
+      <div class="container container-wide hero-editorial-grid">
+        <div class="hero-copy-col">
+          <div class="hero-kicker-wrap" data-enter style="--i: 0">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <p class="hero-kicker">A Personal Letter &middot; For Nanda</p>
+          </div>
+
+          <h1 class="hero-title" id="hero-title" tabindex="-1" data-enter data-parallax="-0.04" style="--i: 1">
+            <span class="hero-title-line">A Little</span>
+            <span class="hero-title-line hero-title-italic">Note</span>
+          </h1>
+
+          <p class="hero-subtitle" data-enter style="--i: 2">Some words of apology, gratitude, and good wishes &mdash; khusus untuk Nanda.</p>
+
+          <div class="hero-ornament" aria-hidden="true" data-enter style="--i: 3">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <blockquote class="hero-quote" data-enter style="--i: 4">
+            <p>&ldquo;Ada beberapa hal yang ingin kusampaikan untukmu, Nanda. Sederhana, tetapi semoga memiliki arti.&rdquo;</p>
+            <footer class="hero-author">&mdash; KHUSUS UNTUK NANDA</footer>
+          </blockquote>
+
+          <div class="hero-cta-row" data-enter style="--i: 5">
+            <a href="#apology" class="btn-hero-read" data-magnetic>
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="btn-label">Mulai Membaca</span>
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+            <a href="#moments" class="hero-secondary-link">Lihat Galeri Foto &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Arched Museum-Style Hero Photographic Composition -->
+        <div class="hero-visual-col" data-enter style="--i: 2">
+          <div class="hero-arch-composition" id="hero-arch-composition">
+            <div class="hero-arch-border" data-hero-depth="0.4" aria-hidden="true"></div>
+            <figure class="hero-arch-main" data-hero-depth="0.8" data-parallax="0.06">
+              <img
+                src="assets/images/nanda/nanda-hero-night.jpg"
+                alt="Nanda berdiri di dekat pagar dengan pemandangan lampu kota di malam hari"
+                width="1200"
+                height="1600"
+                style="object-position: 60% 62%"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+
+            <figure class="hero-mini-plate" data-hero-depth="1.5" data-parallax="-0.08">
+              <img
+                src="assets/images/nanda/nanda-polaroid.jpg"
+                alt="Foto polaroid lama berdua bersama Nanda"
+                width="800"
+                height="600"
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption class="hero-mini-caption">Kenangan kecil</figcaption>
+            </figure>
+
+            <div class="hero-stamp-badge" data-hero-depth="1.8" aria-hidden="true">
+              <svg class="hero-stamp-ring" viewBox="0 0 100 100">
+                <defs>
+                  <path id="heroStampPath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                </defs>
+                <text>
+                  <textPath href="#heroStampPath" startOffset="0%">A LITTLE NOTE &bull; FOR NANDA &bull; ED. 01 &bull; </textPath>
+                </text>
+              </svg>
+              <span class="hero-stamp-center">N</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — APOLOGY (WARM CLAY PARCHMENT + UNFOLDING LETTER + EDITORIAL PHOTO PLATE) -->
+    <section id="apology" class="section section-apology" data-theme="light" data-section-label="01 — Apology">
+      <div class="container container-wide">
+        <header class="section-header" data-reveal>
+          <p class="eyebrow">01 / 08 &mdash; Apology</p>
+          <h2 class="section-title" data-split>Ada yang Ingin Kusampaikan, Nanda</h2>
+        </header>
+
+        <div class="apology-spread">
+          <article class="letter-paper letter-ruled letter-unfold" id="apology-letter" data-reveal>
+            <div class="letter-inset-frame" aria-hidden="true"></div>
+            <div class="letter-ink-rail" aria-hidden="true"><span id="apology-ink-fill"></span></div>
+            <div class="letter-paper-corner corner-tl" aria-hidden="true"></div>
+            <div class="letter-paper-corner corner-br" aria-hidden="true"></div>
+
+            <div class="letter-paper-head" aria-hidden="true">
+              <span class="letter-monogram">N</span>
+              <span class="letter-head-line" data-draw-line></span>
+              <span class="letter-stamp-box">
+                <span class="stamp-code">NO. 01</span>
+                <span class="stamp-to">DEAR NANDA</span>
+              </span>
+            </div>
+
+            <div class="letter-body">
+              <p class="letter-p letter-p-lead" data-reveal style="--i: 0">
+                Sebelumnya, aku ingin meminta maaf ke Nanda kalau selama ini ada perkataan, sikap, atau tindakanku yang kurang berkenan dan sempat bikin nggak nyaman.
+              </p>
+              <p class="letter-p" data-reveal style="--i: 1">
+                Maaf ya, Nanda, kalau aku pernah memicu debat, bikin suasana jadi ribut, salah menangkap maksudmu, atau sampai bikin Nanda jadi gamood dan capek sendiri gara-gara sikapku.
+              </p>
+              <p class="letter-p" data-reveal style="--i: 2">
+                Lebih dari itu, kalau pernah ada perkataanku yang terdengar tajam, kurang peka, atau perlakuanku yang tanpa sadar bikin Nanda sakit hati &mdash; aku benar-benar minta maaf karena pernah menyakitimu. Nggak pernah sedikit pun ada niat buat melukai perasaanmu, tapi aku sadar niat baik aja nggak cukup kalau caraku salah.
+              </p>
+              <p class="letter-p" data-reveal style="--i: 3">
+                Kadang hal-hal kecil bisa jadi panjang cuma karena caraku merespons yang kurang tepat, kurang sabar, atau terlalu cepat bicara sebelum benar-benar memahami perasaanmu. Seharusnya aku bisa bersikap jauh lebih tenang dan lebih baik lagi.
+              </p>
+              <aside class="letter-callout" data-reveal style="--i: 4" aria-label="Tentang ruang dan jarak">
+                <span class="letter-callout-kicker">Tentang Ruang &amp; Jarak</span>
+                <p class="letter-callout-text">
+                  &ldquo;Aku juga mengerti kok kalau belakangan kamu memilih buat menjauh pelan-pelan. Wajar banget kalau seseorang butuh jarak waktu hatinya sempat capek atau terluka. Aku nggak menyalahkanmu sama sekali &mdash; ambil ruang dan waktu sebanyak yang Nanda butuhin, tanpa perlu merasa nggak enak.&rdquo;
+                </p>
+              </aside>
+              <p class="letter-p" data-reveal style="--i: 5">
+                Aku sadar setiap orang punya kekurangan, dan aku nggak mau membenarkan kesalahanku. Karena itu, lewat catatan kecil ini, aku minta maaf sepenuh hati atas semua momen yang pernah bikin Nanda kesal, kecewa, atau sakit hati.
+              </p>
+              <p class="letter-p letter-p-closing" data-reveal style="--i: 6">
+                Semoga nggak ada hal kurang baik yang terus membekas atau jadi beban di pikiran Nanda.
+              </p>
+            </div>
+
+            <div class="letter-apology-tabs" data-reveal style="--i: 7" role="tablist" aria-label="Catatan singkat permintaan maaf">
+              <button type="button" class="apology-tab is-selected" role="tab" aria-selected="true" data-apology-note="Nggak seharusnya hal kecil jadi debat panjang. Aku bakal belajar lebih sabar dengerin Nanda.">
+                <span class="tab-idx">01</span><span>Soal debat</span>
+              </button>
+              <button type="button" class="apology-tab" role="tab" aria-selected="false" data-apology-note="Maaf ya kalau suasananya sempat jadi nggak enak atau ribut. Kamu pantas dapat obrolan yang tenang.">
+                <span class="tab-idx">02</span><span>Soal ribut</span>
+              </button>
+              <button type="button" class="apology-tab" role="tab" aria-selected="false" data-apology-note="Maaf banget kalau sikapku bikin mood Nanda rusak seharian. Semoga setelah ini lebih lega ya.">
+                <span class="tab-idx">03</span><span>Soal gamood</span>
+              </button>
+              <button type="button" class="apology-tab" role="tab" aria-selected="false" data-apology-note="Maaf ya kalau pernah ada ucapan atau perlakuanku yang melukai perasaanmu. Aku menyesal pernah bikin Nanda sakit hati.">
+                <span class="tab-idx">04</span><span>Soal sakit hati</span>
+              </button>
+              <button type="button" class="apology-tab" role="tab" aria-selected="false" data-apology-note="Aku paham dan ngerti kalau kamu pelan-pelan jaga jarak. Kamu berhak tenangin diri dan ambil ruang yang bikin kamu nyaman.">
+                <span class="tab-idx">05</span><span>Soal kamu menjauh</span>
+              </button>
+            </div>
+            <p class="apology-micro-note" id="apology-micro-note" aria-live="polite">
+              Nggak seharusnya hal kecil jadi debat panjang. Aku bakal belajar lebih sabar dengerin Nanda.
+            </p>
+          </article>
+
+          <aside class="apology-aside" data-reveal style="--i: 2">
+            <figure class="mounted-plate">
+              <span class="brass-corner bc-tl" aria-hidden="true"></span>
+              <span class="brass-corner bc-tr" aria-hidden="true"></span>
+              <span class="brass-corner bc-bl" aria-hidden="true"></span>
+              <span class="brass-corner bc-br" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="photo-frame photo-frame-clickable"
+                data-lightbox-src="assets/images/nanda/nanda-cemberut.jpg"
+                data-lightbox-caption="Maaf ya kalau aku pernah bikin kamu cemberut kayak gini, Nanda."
+                aria-label="Perbesar foto Nanda yang sedang cemberut"
+              >
+                <img
+                  src="assets/images/nanda/nanda-cemberut.jpg"
+                  alt="Nanda dengan filter telinga anjing dan wajah cemberut di kafe"
+                  width="900"
+                  height="1600"
+                  style="object-position: 50% 28%"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+              </button>
+              <figcaption class="mounted-plate-caption">
+                <span class="plate-meta">PLATE 01 &middot; CEMBERUT</span>
+                <p>Maaf ya kalau aku pernah bikin kamu cemberut kayak gini, Nanda.</p>
+              </figcaption>
+            </figure>
+
+            <div class="apology-ps-card" data-reveal style="--i: 3">
+              <span class="apology-ps-kicker">Catatan Tanpa Paksaan</span>
+              <p class="apology-ps-text">
+                Nggak ada tuntutan buat langsung memaafkan atau harus cepat-cepat kembali seperti biasa. Cukup kamu tahu kalau permintaan maaf ini jujur dan aku menghargai ruangmu, itu sudah lebih dari cukup.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELF-DRAWING EDITORIAL CHAPTER DIVIDER & REFLECTIVE EPIGRAPH -->
+    <div class="chapter-ornament chapter-ornament-dark" data-theme="dark" data-reveal>
+      <div class="chapter-epigraph">
+        <svg class="chapter-orn-svg" viewBox="0 0 360 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="orn-draw" d="M8 14H152" stroke="currentColor" stroke-width="0.9" />
+          <path class="orn-draw" d="M208 14H352" stroke="currentColor" stroke-width="0.9" />
+          <path class="orn-draw" d="M180 3L186 14L180 25L174 14L180 3Z" stroke="currentColor" stroke-width="1" />
+          <circle class="orn-dot" cx="163" cy="14" r="1.8" fill="currentColor" />
+          <circle class="orn-dot" cx="197" cy="14" r="1.8" fill="currentColor" />
+        </svg>
+        <p class="epigraph-kicker">Catatan Kecil &middot; Tanpa Terburu-buru</p>
+        <blockquote class="epigraph-quote">
+          &ldquo;Kalau hari ini kamu masih butuh jarak dan memilih menjauh pelan-pelan, nggak apa-apa, Nanda. Maaf kalau perkataan atau sikapku pernah menyakitimu &mdash; ketenangan hatimu jauh lebih penting.&rdquo;
+        </blockquote>
+        <span class="epigraph-rule" data-draw-line aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- 02 — GRATITUDE (DEEP BOTANICAL SAGE + DOUBLE BOTANICAL ETCHINGS + 3-CARD DECK) -->
+    <section id="gratitude" class="section section-gratitude" data-theme="dark" data-section-label="02 — Gratitude">
+      <div class="gratitude-botanical" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="botanical-stroke" d="M22 252C44 198 72 138 118 72C133 50 148 31 164 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <path class="botanical-stroke" d="M62 170C36 164 18 148 16 128C38 130 56 146 62 170Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+          <path class="botanical-stroke" d="M84 132C110 132 132 118 140 96C116 94 94 108 84 132Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+          <path class="botanical-stroke" d="M108 88C84 82 70 64 70 44C90 48 106 64 108 88Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+          <path class="botanical-stroke" d="M132 52C152 54 166 44 172 28C154 24 138 34 132 52Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="gratitude-botanical gratitude-botanical-bl" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="botanical-stroke" d="M22 252C44 198 72 138 118 72C133 50 148 31 164 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <path class="botanical-stroke" d="M62 170C36 164 18 148 16 128C38 130 56 146 62 170Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+          <path class="botanical-stroke" d="M84 132C110 132 132 118 140 96C116 94 94 108 84 132Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+          <path class="botanical-stroke" d="M108 88C84 82 70 64 70 44C90 48 106 64 108 88Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="container container-wide">
+        <div class="gratitude-layout">
+          <div class="gratitude-copy">
+            <header class="section-header" data-reveal>
+              <p class="eyebrow">02 / 08 &mdash; Gratitude</p>
+              <h2 class="section-title" data-split>Terima Kasih, Nanda, untuk Semua Hal Baik</h2>
+            </header>
+
+            <div class="prose-flow">
+              <p data-reveal style="--i: 0">
+                Terima kasih atas semua perhatian, waktu, kesabaran, kepedulian, dan kebaikan yang telah Nanda berikan selama ini.
+              </p>
+              <p data-reveal style="--i: 1">
+                Terima kasih juga karena kehadiranmu sudah bikin hari-hariku terasa jauh lebih berwarna. Obrolan ringan, cerita sederhana, atau tawa kecil bareng Nanda sering banget bikin hari yang tadinya biasa aja &mdash; atau lagi capek-capeknya &mdash; berubah jadi jauh lebih senang dan hangat.
+              </p>
+              <p data-reveal style="--i: 2">
+                Terima kasih karena masih sering mau meluangkan waktu, mendengarkan, dan bersabar &mdash; bahkan di saat-saat ketika suasana sempat terasa kurang enak.
+              </p>
+              <aside class="gratitude-highlight" data-reveal style="--i: 3" aria-label="Terima kasih untuk warna di hari-hariku">
+                <span class="gratitude-highlight-kicker">Warna di Hari-Hariku</span>
+                <p class="gratitude-highlight-text">
+                  &ldquo;Banyak hari yang tadinya terasa datar jadi punya cerita menyenangkan cuma karena ada kamu di dalamnya. Terima kasih ya, Nanda, sudah membawa banyak warna baik dan rasa senang ke hari-hariku.&rdquo;
+                </p>
+              </aside>
+              <p data-reveal style="--i: 4">
+                Tidak semua kebaikan harus dibalas dengan sesuatu yang besar; terkadang, cukup dengan mengingat, mensyukuri, dan menghargainya baik-baik.
+              </p>
+            </div>
+
+            <ul class="gratitude-ledger" aria-label="Hal baik yang dihargai" data-reveal style="--i: 5">
+              <li>perhatian</li>
+              <li>waktu</li>
+              <li>kesabaran</li>
+              <li>tawa kecil</li>
+              <li>hari yang berwarna</li>
+              <li>kebaikan</li>
+            </ul>
+          </div>
+
+          <div class="gratitude-visual" data-reveal style="--i: 1">
+            <div class="thankyou-wrap">
+              <button
+                type="button"
+                class="thankyou-stack"
+                id="thankyou-stack"
+                aria-label="Klik untuk melihat kartu ucapan terima kasih berikutnya"
+              >
+                <div class="thankyou-card thankyou-card-deep" aria-hidden="true"></div>
+                <div class="thankyou-card thankyou-card-back" aria-hidden="true">
+                  <span class="thankyou-back-mark">02</span>
+                </div>
+                <div class="thankyou-card thankyou-card-front" id="thankyou-card-front">
+                  <div class="thankyou-card-inset">
+                    <span class="thankyou-corner tc-tl" aria-hidden="true"></span>
+                    <span class="thankyou-corner tc-br" aria-hidden="true"></span>
+                    <span class="thankyou-icon" data-icon="feather" aria-hidden="true"></span>
+                    <p class="thankyou-script" id="ty-script">Terima kasih</p>
+                    <p class="thankyou-sub" id="ty-sub">for brightening my days</p>
+                    <span class="thankyou-divider" aria-hidden="true"></span>
+                    <p class="thankyou-note" id="ty-note">Sudah membuat hari-hariku jauh lebih berwarna dan menyenangkan, Nanda</p>
+                  </div>
+                </div>
+              </button>
+              <div class="thankyou-meta-row">
+                <p class="thankyou-hint">
+                  <span>Klik kartu untuk ganti pesan</span>
+                  <span class="thankyou-counter" id="ty-counter">1 / 5</span>
+                </p>
+                <span class="thankyou-dots" id="ty-dots" aria-hidden="true">
+                  <i class="is-active"></i><i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — PERSONALITY (SUNLIT LINEN + ARCHITECTURAL CURTAIN-SWEEP GRID) -->
+    <section id="personality" class="section section-personality" data-theme="light" data-section-label="03 — Personality">
+      <div class="container container-wide">
+        <header class="section-header section-header-split" data-reveal>
+          <div>
+            <p class="eyebrow">03 / 08 &mdash; Personality</p>
+            <h2 class="section-title" data-split>The Little Things That Make You, You</h2>
+          </div>
+          <p class="section-header-aside">Empat hal baik dalam diri Nanda yang selalu layak diapresiasi.</p>
+        </header>
+
+        <div id="personality-grid" class="personality-grid" aria-live="polite"></div>
+
+        <blockquote class="editorial-pullquote" data-reveal>
+          <div class="pullquote-ornament" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span class="ornament-line"></span>
+          </div>
+          <p>&ldquo;Setiap orang memiliki karakter dan keunikan masing-masing, termasuk kamu, Nanda. Tidak perlu menjadi seperti orang lain untuk memiliki sesuatu yang berharga. Tetaplah menjadi diri sendiri sambil terus memperbaiki dan mengembangkan hal-hal baik dalam diri.&rdquo;</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 04 — TALENTS & SKILLS (DEEP ROASTED UMBER + SWISS EDITORIAL INDEX LEDGER) -->
+    <section id="talents" class="section section-talents" data-theme="dark" data-section-label="04 — Talents &amp; Skills">
+      <div class="container container-wide talents-container">
+        <div class="talents-hero-row" data-reveal>
+          <header class="section-header">
+            <p class="eyebrow">04 / 08 &mdash; Talents &amp; Skills</p>
+            <h2 class="section-title" data-split>Your Talents, Your Strengths</h2>
+            <p class="talents-lead">Setiap hal kecil yang Nanda pelajari hari ini sedang menyiapkan jalan besar di depan.</p>
+          </header>
+
+          <figure class="mounted-plate mounted-plate-dark talents-photo-plate" data-reveal style="--i: 1">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-senyum.jpg"
+              data-lightbox-caption="Senyum yang bikin semangat orang lain ikut naik. Terus jaga itu ya, Nanda."
+              aria-label="Perbesar foto senyum Nanda"
+            >
+              <img
+                src="assets/images/nanda/nanda-senyum.jpg"
+                alt="Selfie Nanda tersenyum mengenakan hijab krem"
+                width="1600"
+                height="1200"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="mounted-plate-caption mounted-plate-caption-dark">
+              <span class="plate-meta">PLATE 02 &middot; SENYUM NANDA</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div id="talents-grid" class="talents-grid" aria-live="polite"></div>
+
+        <div class="section-closing-wrap" data-reveal>
+          <span class="closing-ornament" aria-hidden="true"></span>
+          <p class="section-closing-note">
+            Setiap kemampuan yang Nanda miliki punya nilai tersendiri. Terus asah apa yang kamu punya, jangan takut mencoba sesuatu yang baru, dan jangan berhenti belajar. Siapa tahu kemampuan kecil yang terus dikembangkan hari ini menjadi sesuatu yang besar di masa depan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — SUPERPOWER (MONUMENTAL ESPRESSO STAGE + LIVE SILK WAVE CANVAS & SCRUBBED TEXT) -->
+    <section id="superpower" class="section section-superpower" data-theme="light" data-section-label="05 — Superpower">
+      <div class="container container-wide">
+        <header class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">05 / 08 &mdash; Superpower</p>
+          <h2 class="section-title" data-split>Your Own Kind of Superpower</h2>
+        </header>
+
+        <div class="superpower-card" id="superpower-card" data-reveal>
+          <div class="superpower-inset-border" aria-hidden="true"></div>
+          <svg class="superpower-arch-svg" viewBox="0 0 600 320" fill="none" aria-hidden="true">
+            <path class="arch-draw" d="M40 318V210C40 105 156 22 300 22C444 22 560 105 560 210V318" stroke="currentColor" stroke-width="1" />
+            <path class="arch-draw arch-draw-inner" d="M68 318V216C68 124 172 48 300 48C428 48 532 124 532 216V318" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 6" />
+          </svg>
+          <div class="superpower-aurora" aria-hidden="true">
+            <span class="aurora-ribbon aurora-ribbon-1"></span>
+            <span class="aurora-ribbon aurora-ribbon-2"></span>
+          </div>
+
+          <div class="superpower-inner">
+            <div class="superpower-crest" aria-hidden="true">
+              <svg viewBox="0 0 84 26" width="84" height="26" fill="none">
+                <path d="M4 13H28" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6" />
+                <path d="M56 13H80" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6" />
+                <path d="M42 2L44.5 10.5L53 13L44.5 15.5L42 24L39.5 15.5L31 13L39.5 10.5L42 2Z" stroke="currentColor" stroke-width="1.1" />
+              </svg>
+            </div>
+            <p class="superpower-badge">Core Strength &middot; Nanda</p>
+            <p class="superpower-statement" id="superpower-statement">
+              &ldquo;Your greatest superpower is the ability to keep growing.&rdquo;
+            </p>
+            <div class="superpower-divider" data-draw-line aria-hidden="true"></div>
+            <div id="superpower-grid" class="superpower-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — KEEP GOING (SERENE SAGE-STONE LINEN + PARALLAX QUOTE POSTERS) -->
+    <section id="keep-going" class="section section-keepgoing" data-theme="light" data-section-label="06 — Keep Going">
+      <div class="container container-wide">
+        <div class="keepgoing-layout">
+          <div class="keepgoing-copy">
+            <header class="section-header" data-reveal>
+              <p class="eyebrow">06 / 08 &mdash; Keep Going</p>
+              <h2 class="section-title" data-split>Terus Bertumbuh dan Melangkah Lebih Jauh</h2>
+            </header>
+
+            <div class="prose-flow">
+              <p data-reveal style="--i: 0">
+                Untuk perjalanan ke depannya, tetap semangat terus ya, Nanda!
+              </p>
+              <p data-reveal style="--i: 1">
+                Semoga segala urusan kuliah Nanda selalu diberikan kelancaran. Semoga setiap tugas, ujian, revisi, dan tantangan yang dihadapi bisa dilewati satu per satu dengan baik.
+              </p>
+              <p data-reveal style="--i: 2">
+                Jangan mudah menyerah ketika keadaan terasa berat atau lagi capek-capeknya. Istirahat sebentar itu wajar banget &mdash; setiap proses butuh waktu, dan tidak semua hal harus langsung sempurna dalam satu kesempatan.
+              </p>
+              <p data-reveal style="--i: 3">
+                Terus belajar, berkembang, dan percaya pada kemampuan diri sendiri.
+              </p>
+              <p data-reveal style="--i: 4">
+                Semoga ilmu yang sedang Nanda perjuangkan bisa menjadi bekal berharga untuk meraih masa depan yang lebih baik.
+              </p>
+            </div>
+          </div>
+
+          <div id="quotes-grid" class="quotes-grid"></div>
+        </div>
+
+        <!-- INTERACTIVE ENCOURAGEMENT BOOSTER (12 PESAN PENYEMANGAT) -->
+        <div class="boost-panel" id="boost-panel" data-reveal>
+          <span class="boost-watermark" aria-hidden="true">&ldquo;</span>
+          <div class="boost-panel-head">
+            <span class="boost-kicker">
+              <span class="boost-kicker-icon" data-icon="sparkles" aria-hidden="true"></span>
+              <span>Kata Penyemangat untuk Nanda</span>
+            </span>
+            <span class="boost-counter" id="boost-counter">1 / 12</span>
+          </div>
+
+          <div class="boost-stage" id="boost-stage">
+            <span class="boost-tag" id="boost-tag">Saat Lagi Capek</span>
+            <p class="boost-text" id="boost-text">
+              &ldquo;Kalau hari ini lagi capek banget, istirahat dulu ya, Nanda. Nggak semua hal harus selesai detik ini juga.&rdquo;
+            </p>
+          </div>
+
+          <div class="boost-footer">
+            <div class="boost-progress" aria-hidden="true">
+              <span class="boost-progress-fill" id="boost-progress-fill"></span>
+            </div>
+            <div class="boost-actions">
+              <button type="button" id="boost-prev-btn" class="btn-boost-ghost" aria-label="Pesan sebelumnya">
+                <span data-icon="chevron-left" aria-hidden="true"></span>
+              </button>
+              <button type="button" id="boost-shuffle-btn" class="btn-boost-ghost" aria-label="Ambil pesan acak" title="Acak pesan">
+                <span data-icon="shuffle" aria-hidden="true"></span>
+              </button>
+              <button type="button" id="boost-next-btn" class="btn-boost" data-magnetic>
+                <span>Ambil Semangat Lainnya</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL 8-PHOTO GALLERY — LITTLE MOMENTS FOR NANDA -->
+    <section id="moments" class="section section-gallery" data-theme="dark" data-section-label="Little Moments">
+      <div class="container container-wide">
+        <header class="section-header section-header-split" data-reveal>
+          <div>
+            <p class="eyebrow">Little Moments</p>
+            <h2 class="section-title" data-split>Beberapa Momen Kecil yang Layak Diingat</h2>
+          </div>
+          <p class="section-header-aside gallery-aside">Klik foto mana pun untuk melihat lebih dekat &mdash; beberapa momen kecil bersama Nanda.</p>
+        </header>
+
+        <div class="photo-gallery-grid">
+          <figure class="photo-card mounted-plate mounted-plate-dark" data-reveal style="--i: 0">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-01.jpg"
+              data-lightbox-caption="I — Hal sederhana kayak semangkuk es di sore hari ternyata bisa jadi kenangan yang menyenangkan."
+              aria-label="Perbesar foto Nanda menikmati es campur di kafe"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-01.jpg"
+                alt="Nanda menikmati es campur di meja kayu warna-warni sebuah kafe"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE I &middot; SORE DI KAFE</span>
+              <p>Hal sederhana kayak semangkuk es di sore hari ternyata bisa jadi kenangan yang menyenangkan.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card-offset mounted-plate mounted-plate-dark" data-reveal style="--i: 1">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-02.jpg"
+              data-lightbox-caption="II — Terima kasih sudah mau meluangkan waktu, walaupun cuma buat jalan sebentar."
+              aria-label="Perbesar foto selfie berdua bersama Nanda"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-02.jpg"
+                alt="Selfie berdua bersama Nanda yang memakai masker ungu"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE II &middot; JALAN SEBENTAR</span>
+              <p>Terima kasih sudah mau meluangkan waktu, walaupun cuma buat jalan sebentar.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card mounted-plate mounted-plate-dark" data-reveal style="--i: 2">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-03.jpg"
+              data-lightbox-caption="III — Helm sudah siap. Perjalanan pulang tetap seru walaupun badan lagi capek."
+              aria-label="Perbesar foto Nanda memakai helm di malam hari"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-03.jpg"
+                alt="Selfie Nanda memakai helm di pinggir jalan malam hari"
+                width="1600"
+                height="1200"
+                style="object-position: 38% 50%"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE III &middot; PERJALANAN PULANG</span>
+              <p>Helm sudah siap. Perjalanan pulang tetap seru walaupun badan lagi capek.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card-offset mounted-plate mounted-plate-dark" data-reveal style="--i: 3">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-04.jpg"
+              data-lightbox-caption="IV — Tempat makan yang selalu ramai, tapi tetap nyaman buat ngobrol santai."
+              aria-label="Perbesar foto Nanda duduk di restoran"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-04.jpg"
+                alt="Nanda duduk di meja kayu sebuah restoran sambil memegang ponsel"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE IV &middot; TEMPAT FAVORIT</span>
+              <p>Tempat makan yang selalu ramai, tapi tetap nyaman buat ngobrol santai.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card mounted-plate mounted-plate-dark" data-reveal style="--i: 0">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-05.jpg"
+              data-lightbox-caption="V — Foto yang nggak direncanakan sering jadi yang paling jujur."
+              aria-label="Perbesar foto candid Nanda memakai sweater abu-abu"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-05.jpg"
+                alt="Foto candid jarak dekat Nanda memakai masker dan sweater abu-abu"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE V &middot; CANDID</span>
+              <p>Foto yang nggak direncanakan sering jadi yang paling jujur.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card-offset mounted-plate mounted-plate-dark" data-reveal style="--i: 1">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-06.jpg"
+              data-lightbox-caption="VI — Iseng foto lewat kamera laptop, hasilnya malah jadi kenangan kecil yang lucu."
+              aria-label="Perbesar foto layar laptop menampilkan foto bersama Nanda"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-06.jpg"
+                alt="Layar laptop yang menampilkan foto berdua bersama Nanda di sebuah restoran"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE VI &middot; DI LAYAR LAPTOP</span>
+              <p>Iseng foto lewat kamera laptop, hasilnya malah jadi kenangan kecil yang lucu.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card mounted-plate mounted-plate-dark" data-reveal style="--i: 2">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-07.jpg"
+              data-lightbox-caption="VII — Kadang yang dibutuhkan cuma duduk santai dan menikmati suasana."
+              aria-label="Perbesar foto Nanda berswafoto di restoran"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-07.jpg"
+                alt="Nanda berswafoto dengan ponsel di sebuah restoran bergaya mural"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE VII &middot; SANTAI DULU</span>
+              <p>Kadang yang dibutuhkan cuma duduk santai dan menikmati suasana.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card-offset mounted-plate mounted-plate-dark" data-reveal style="--i: 3">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="photo-frame photo-frame-clickable"
+              data-lightbox-src="assets/images/nanda/nanda-galeri-08.jpg"
+              data-lightbox-caption="VIII — Maaf ya kalau aku sering iseng bikin ekspresi aneh begini. Semoga tetap bikin kamu ketawa."
+              aria-label="Perbesar foto selfie berdua dengan ekspresi iseng"
+            >
+              <img
+                src="assets/images/nanda/nanda-galeri-08.jpg"
+                alt="Selfie berdua bersama Nanda dengan ekspresi wajah iseng"
+                width="1200"
+                height="1600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+            </button>
+            <figcaption class="photo-caption">
+              <span class="plate-meta">PLATE VIII &middot; TAWA KECIL</span>
+              <p>Maaf ya kalau aku sering iseng bikin ekspresi aneh begini. Semoga tetap bikin kamu ketawa.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- JEDA SEJENAK — INTERACTIVE BREATHING EXERCISE -->
+        <div class="breathe-panel" id="breathe-panel" data-reveal>
+          <div class="breathe-copy">
+            <p class="eyebrow">Jeda Sejenak</p>
+            <h3 class="breathe-title">Tarik napas dulu, Nanda.</h3>
+            <p class="breathe-desc">Kalau kepala lagi penuh, coba ikuti lingkaran ini selama tiga putaran. Pelan-pelan aja, nggak usah buru-buru.</p>
+            <div class="breathe-actions">
+              <button type="button" id="breathe-start" class="btn-breathe" aria-pressed="false">Mulai Jeda</button>
+              <span class="breathe-round" id="breathe-round" aria-live="polite">3 putaran &middot; &plusmn; 45 detik</span>
+            </div>
+          </div>
+          <div class="breathe-visual" id="breathe-visual" aria-hidden="true">
+            <span class="breathe-ring breathe-ring-3"></span>
+            <span class="breathe-ring breathe-ring-2"></span>
+            <span class="breathe-ring breathe-ring-1"></span>
+            <span class="breathe-label" id="breathe-label">Siap</span>
+            <span class="breathe-count" id="breathe-count"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN WHEN — 6 ENVELOPES TO OPEN WHENEVER NEEDED -->
+    <section id="open-when" class="section section-openwhen" data-theme="light" data-section-label="Open When">
+      <div class="container container-wide">
+        <header class="section-header section-header-split" data-reveal>
+          <div>
+            <p class="eyebrow">Untuk Dibuka Nanti</p>
+            <h2 class="section-title" data-split>Surat Kecil, Buka Saat Kamu Butuh</h2>
+          </div>
+          <p class="section-header-aside">Enam amplop kecil buat Nanda. Pilih yang paling pas sama suasana hatimu hari ini.</p>
+        </header>
+        <div id="openwhen-grid" class="openwhen-grid"></div>
+        <p class="openwhen-progress" id="openwhen-progress" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 07 — BEST WISHES (GOLDEN-HOUR DAWN + DRIFTING PETALS + PANORAMIC HORIZON) -->
+    <section id="wishes" class="section section-wishes" data-theme="light" data-section-label="07 — Best Wishes">
+      <canvas id="wishes-petals" class="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="wishes-sunbeam" aria-hidden="true"></div>
+
+      <div class="container container-letter wishes-inner">
+        <div class="dawn-emblem" data-reveal aria-hidden="true">
+          <svg class="dawn-svg" viewBox="0 0 160 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="dawn-orbit" cx="80" cy="74" r="56" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6" />
+            <path class="dawn-horizon" d="M12 74H148" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path class="dawn-arc" d="M52 74C52 58.536 64.536 46 80 46C95.464 46 108 58.536 108 74" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path class="dawn-arc-inner" d="M64 74C64 65.1634 71.1634 58 80 58C88.8366 58 96 65.1634 96 74" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+            <path class="dawn-ray dawn-ray-1" d="M80 18V32" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path class="dawn-ray dawn-ray-2" d="M51 29L59 40" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path class="dawn-ray dawn-ray-3" d="M109 29L101 40" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path class="dawn-ray dawn-ray-4" d="M30 51L42 56" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path class="dawn-ray dawn-ray-5" d="M130 51L118 56" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <header class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">07 / 08 &mdash; Best Wishes</p>
+          <h2 class="section-title" data-split>Doa Baik untuk Setiap Langkah Nanda</h2>
+        </header>
+
+        <figure class="horizon-photo-wrap mounted-plate" data-reveal>
+          <span class="brass-corner bc-tl" aria-hidden="true"></span>
+          <span class="brass-corner bc-tr" aria-hidden="true"></span>
+          <span class="brass-corner bc-bl" aria-hidden="true"></span>
+          <span class="brass-corner bc-br" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="photo-frame photo-frame-wide photo-frame-clickable"
+            data-lightbox-src="assets/images/nanda/nanda-pemandangan.jpg"
+            data-lightbox-caption="Semoga setiap langkah Nanda selalu dipertemukan dengan pemandangan dan hal-hal baik."
+            aria-label="Perbesar foto Nanda di gardu pandang"
+          >
+            <img
+              src="assets/images/nanda/nanda-pemandangan.jpg"
+              alt="Nanda berdiri di gardu pandang dengan latar gunung dan kabut pagi"
+              width="1200"
+              height="1600"
+              style="object-position: 50% 60%"
+              loading="eager"
+              decoding="async"
+              data-img-parallax
+            />
+            <span class="photo-zoom-badge" data-icon="maximize-2" aria-hidden="true"></span>
+          </button>
+          <figcaption class="mounted-plate-caption horizon-plate-caption">
+            <span class="plate-meta">PLATE 03 &middot; LANGKAH KE DEPAN</span>
+            <p>Semoga setiap langkah Nanda selalu dipertemukan dengan pemandangan dan suasana hati yang tenang.</p>
+          </figcaption>
+        </figure>
+
+        <div class="wishes-prose">
+          <p data-reveal style="--i: 0">
+            Semoga ke depannya Nanda selalu dipertemukan dengan banyak hal baik, suasana hati yang lebih tenang, dan orang-orang yang selalu mendukungmu.
+          </p>
+          <p data-reveal style="--i: 1">
+            Semoga Nanda selalu diberikan kesehatan, kebahagiaan, kemudahan dalam setiap urusan, serta kekuatan untuk menghadapi berbagai tantangan.
+          </p>
+          <p data-reveal style="--i: 2">
+            Semoga perjalanan kuliahnya berjalan lancar, cita-citanya semakin dekat, dan semua impian yang sedang diperjuangkan bisa terwujud satu per satu.
+          </p>
+          <p data-reveal style="--i: 3">
+            Semoga setiap langkah membawa kesempatan baru, setiap usaha membuahkan hasil, dan setiap doa menemukan jalan terbaiknya.
+          </p>
+          <p data-reveal style="--i: 4">
+            Tidak harus selalu berjalan cepat &mdash; yang terpenting tetap berusaha, jaga kesehatan, dan tidak berhenti berkembang.
+          </p>
+          <p data-reveal style="--i: 5">
+            Semoga masa depan menghadirkan banyak alasan untuk Nanda tersenyum, bersyukur, dan bangga terhadap diri sendiri.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 — FINAL MESSAGE (VELVET ESPRESSO DESK + GOLDEN MIST ATMOSPHERE + SIGNED LETTER) -->
+    <section id="final" class="section section-final" data-theme="dark" data-section-label="08 — One Last Note">
+      <div class="final-backdrop" aria-hidden="true">
+        <img
+          src="assets/images/golden-mist.webp"
+          alt=""
+          width="1280"
+          height="1910"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <canvas id="final-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+      <div class="container container-letter final-container">
+        <header class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">08 / 08 &mdash; One Last Note</p>
+          <h2 class="section-title" data-split>One Last Note, untuk Nanda</h2>
+        </header>
+
+        <article class="letter-paper letter-ruled letter-paper-final letter-unfold" data-reveal>
+          <div class="letter-inset-frame" aria-hidden="true"></div>
+          <div class="letter-paper-corner corner-tl" aria-hidden="true"></div>
+          <div class="letter-paper-corner corner-br" aria-hidden="true"></div>
+
+          <div class="letter-paper-head" aria-hidden="true">
+            <span class="letter-monogram">N</span>
+            <span class="letter-head-line" data-draw-line></span>
+            <span class="letter-stamp-box">
+              <span class="stamp-code">FINAL</span>
+              <span class="stamp-to">FOR NANDA</span>
+            </span>
+          </div>
+
+          <div class="letter-body">
+            <p class="letter-p" data-reveal style="--i: 0">
+              Pada akhirnya, cuma dua hal sederhana yang paling ingin disampaikan untuk Nanda: maaf dan terima kasih.
+            </p>
+            <p class="letter-p" data-reveal style="--i: 1">
+              Maaf untuk setiap perkataan maupun perlakuanku yang pernah membuatmu sakit hati, memicu debat, bikin ribut, atau mengurangi kenyamananmu. Aku juga mengerti kalau ada sikapku yang bikin Nanda memilih menjauh pelan-pelan &mdash; maaf kalau aku pernah jadi alasan di balik rasa lelahmu.
+            </p>
+            <p class="letter-p" data-reveal style="--i: 2">
+              Terima kasih untuk semua perhatian, waktu, kesabaran, dan kebaikan yang telah Nanda berikan &mdash; dan terima kasih sudah membuat hari-hariku terasa jauh lebih berwarna, lebih senang, dan punya banyak cerita baik untuk diingat.
+            </p>
+            <p class="letter-p" data-reveal style="--i: 3">
+              Terima kasih banyak juga atas semua momen sederhana yang pernah kita lewati bareng ya, Nanda &mdash; buat waktu-waktu saat kamu mau diajak main bareng, jalan sebentar, jajan atau duduk makan bareng, ngobrolin banyak hal random, sampai ketawa bareng karena hal-hal receh.
+            </p>
+            <aside class="letter-callout final-memory-callout" data-reveal style="--i: 4" aria-label="Terima kasih pernah main dan berbagi waktu">
+              <p class="letter-callout-kicker">Kenangan yang Diingat Baik</p>
+              <p class="letter-callout-text">
+                &ldquo;Mungkin kelihatannya cuma momen main biasa, makan di luar, atau perjalanan pulang di malam hari &mdash; tapi terima kasih banyak atas itu semua ya, Nanda. Setiap waktu dan keseruan yang pernah ada bakal selalu kusimpan sebagai kenangan yang baik.&rdquo;
+              </p>
+            </aside>
+            <p class="letter-p" data-reveal style="--i: 5">
+              Tetap semangat menjalani hari-hari ke depan ya, Nanda. Fokus pada hal-hal baik, terus kejar apa yang jadi impian, dan jangan ragu untuk terus berkembang menjadi versi terbaik dari dirimu.
+            </p>
+            <p class="letter-p letter-p-closing" data-reveal style="--i: 6">
+              Semoga semua hal baik selalu menyertai setiap langkahmu.
+            </p>
+          </div>
+
+          <div class="letter-signoff" data-reveal>
+            <div class="signoff-text">
+              <div class="signature-wrap">
+                <p class="signature-script" aria-hidden="true">Untuk Nanda</p>
+                <svg class="signature-flourish" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+                  <path d="M4 13C48 4 114 3 176 11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <p class="signoff-name">A LITTLE NOTE FOR NANDA.</p>
+            </div>
+
+            <button type="button" id="final-seal-btn" class="signoff-seal-wrap" aria-label="Tekan segel lilin Nanda">
+              <svg class="seal-ring-text" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                  <path id="sealCirclePath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                </defs>
+                <text>
+                  <textPath href="#sealCirclePath" startOffset="0%">FOR NANDA &bull; A LITTLE NOTE &bull; FOR NANDA &bull; </textPath>
+                </text>
+              </svg>
+              <span class="signoff-seal" aria-hidden="true">
+                <span>N</span>
+              </span>
+            </button>
+          </div>
+          <p class="seal-toast" id="seal-toast" aria-live="polite"></p>
+        </article>
+
+        <!-- KEEPSAKE MEMORY COLOPHON -->
+        <div class="final-epilogue" data-reveal aria-label="Jejak momen baik bersama Nanda">
+          <p class="final-epilogue-kicker">Terima Kasih Atas Setiap Momennya</p>
+          <ul class="final-memory-list" aria-label="Kenangan sederhana yang dihargai">
+            <li>pernah main bareng</li>
+            <li>jalan &amp; cerita</li>
+            <li>makan bareng</li>
+            <li>tawa sederhana</li>
+            <li>waktu yang dibagi</li>
+          </ul>
+          <p class="final-epilogue-note">
+            Terima kasih banyak atas itu semua ya, Nanda &mdash; senang pernah melewati hari-hari seru itu bareng kamu.
+          </p>
+        </div>
+
+        <!-- SURAT BALASAN — INTERACTIVE REPLY LETTER & ENVELOPE SEALING -->
+        <div class="reply-wrap" id="reply-wrap" data-reveal>
+          <div class="reply-head">
+            <p class="eyebrow">Surat Balasan</p>
+            <h3 class="reply-title">Mau bales sesuatu, Nanda?</h3>
+            <p class="reply-desc">Boleh panjang, boleh cuma satu kalimat. Tulisanmu tersimpan otomatis di perangkat ini sampai kamu kirim.</p>
+          </div>
+          <div class="reply-stage">
+            <form class="reply-paper letter-paper" id="reply-form" novalidate>
+              <div class="letter-inset-frame" aria-hidden="true"></div>
+              <label class="reply-label" for="reply-text">Untuk yang nulis surat ini,</label>
+              <textarea id="reply-text" class="reply-textarea" rows="6" maxlength="1200" placeholder="Tulis balasanmu di sini&hellip;"></textarea>
+              <div class="reply-meta">
+                <span class="reply-count" id="reply-count">0 / 1200</span>
+                <span class="reply-saved" id="reply-saved" aria-live="polite">Tersimpan otomatis</span>
+              </div>
+              <button type="submit" class="btn-reply" id="reply-submit">Lipat &amp; Segel Balasan</button>
+            </form>
+            <div class="reply-sealed" id="reply-sealed" hidden>
+              <span class="ow-env ow-env--reply" aria-hidden="true">
+                <span class="ow-env-back"></span><span class="ow-env-front"></span><span class="ow-env-flap"></span><span class="ow-env-seal">N</span>
+              </span>
+              <p class="reply-sealed-text">Balasanmu sudah disegel. Tinggal dikirim, ya.</p>
+              <div class="reply-sealed-actions">
+                <a class="btn-reply" id="reply-wa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+                <button type="button" class="btn-reply-ghost" id="reply-copy">Salin Teks</button>
+                <button type="button" class="btn-reply-ghost" id="reply-edit">Ubah Lagi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRAND CALLIGRAPHIC FINALE — ANIMATED "I LOVE YOU" & HEARTFELT NOTES -->
+        <div class="finale-keepsake" id="finale-keepsake" data-reveal aria-label="Animasi pesan penutup untuk Nanda">
+          <canvas id="finale-canvas" class="finale-canvas" aria-hidden="true"></canvas>
+          <div class="finale-inset-frame" aria-hidden="true"></div>
+          <span class="brass-corner bc-tl" aria-hidden="true"></span>
+          <span class="brass-corner bc-tr" aria-hidden="true"></span>
+          <span class="brass-corner bc-bl" aria-hidden="true"></span>
+          <span class="brass-corner bc-br" aria-hidden="true"></span>
+
+          <div class="finale-inner">
+            <p class="finale-kicker" id="finale-kicker">01 / 05 &mdash; Dari Hati</p>
+
+            <!-- Self-Drawing Copperplate Heart Crest -->
+            <div class="finale-crest" id="finale-crest" aria-hidden="true">
+              <div class="finale-crest-glow"></div>
+              <svg class="finale-crest-svg" viewBox="0 0 320 82" fill="none">
+                <path
+                  class="finale-wing finale-wing-left"
+                  pathLength="1"
+                  d="M 18 44 C 58 44, 86 43, 112 35"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="finale-wing finale-wing-right"
+                  pathLength="1"
+                  d="M 302 44 C 262 44, 234 43, 208 35"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="finale-heart-path"
+                  pathLength="1"
+                  d="M 160 27 C 152 12, 126 12, 126 31 C 126 46, 145 55, 160 66 C 175 55, 194 46, 194 31 C 194 12, 168 12, 160 27 Z"
+                  stroke="currentColor"
+                  stroke-width="1.45"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  class="finale-heart-inner"
+                  pathLength="1"
+                  d="M 153 28 C 147 19, 134 20, 134 32"
+                  stroke="currentColor"
+                  stroke-width="0.95"
+                  stroke-linecap="round"
+                />
+                <circle class="finale-crest-spark spark-1" cx="102" cy="27" r="1.4" fill="currentColor" />
+                <circle class="finale-crest-spark spark-2" cx="218" cy="27" r="1.4" fill="currentColor" />
+                <path
+                  class="finale-crest-star"
+                  d="M 160 3 L 161.3 7.2 L 165.5 8.5 L 161.3 9.8 L 160 14 L 158.7 9.8 L 154.5 8.5 L 158.7 7.2 Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </div>
+
+            <!-- Per-Character Fountain-Pen Script Stage -->
+            <div class="finale-stage" id="finale-stage" aria-live="polite">
+              <p class="finale-script" id="finale-script">I love you, Nanda.</p>
+              <svg class="finale-swash-svg" viewBox="0 0 240 22" fill="none" aria-hidden="true">
+                <path
+                  class="finale-swash-path"
+                  pathLength="1"
+                  d="M 18 12 C 74 3, 166 3, 222 12"
+                  stroke="currentColor"
+                  stroke-width="1.15"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="finale-swash-subpath"
+                  pathLength="1"
+                  d="M 86 17 C 112 14, 128 14, 154 17"
+                  stroke="currentColor"
+                  stroke-width="0.9"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <p class="finale-sub" id="finale-sub">
+                &ldquo;Selalu ada doa dan rasa sayang yang baik buat kamu, hari ini dan seterusnya.&rdquo;
+              </p>
+            </div>
+
+            <!-- Editorial Controls & Heart Bloom Trigger -->
+            <div class="finale-controls">
+              <div class="finale-dots" id="finale-dots" role="tablist" aria-label="Pilih ungkapan penutup"></div>
+              <div class="finale-btn-row">
+                <button type="button" class="btn-finale-heart" id="finale-heart-btn" aria-label="Tebarkan kilau hati untuk Nanda">
+                  <span class="finale-heart-icon" data-icon="heart" aria-hidden="true"></span>
+                  <span id="finale-heart-label">Sentuh Hati</span>
+                </button>
+                <button type="button" class="btn-finale-next" id="finale-next-btn">
+                  <span>Ungkapan Lain</span>
+                  <span class="finale-next-icon" data-icon="sparkles" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="final-actions" data-reveal>
+          <button type="button" id="replay-opening-btn" class="btn-replay" data-magnetic>
+            <span class="btn-replay-icon" data-icon="rotate-ccw" aria-hidden="true"></span>
+            <span class="btn-replay-label">Lihat Amplop Pembuka</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER — DEEP WALNUT FINISH
+       ========================================================= -->
+  <footer class="site-footer" data-theme="dark">
+    <div class="container container-narrow footer-inner" data-reveal>
+      <p class="footer-title">A Little Note for Nanda</p>
+      <p class="footer-tagline">Made with sincerity.</p>
+      <p class="footer-copy">&copy; <span id="year">2026</span> &middot; For Nanda</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING EDITORIAL MUSIC PLAYER (BOTTOM-LEFT)
+       ========================================================= -->
+  <div class="music-player" id="music-player" data-theme="dark" role="region" aria-label="Pemutar musik latar">
+    <button
+      type="button"
+      id="music-toggle-btn"
+      class="music-toggle-btn"
+      aria-pressed="false"
+      aria-label="Putar atau jeda musik latar"
+    >
+      <span class="music-eq" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="music-play-icon" data-icon="play" aria-hidden="true"></span>
+    </button>
+
+    <div class="music-meta">
+      <span class="music-title" id="music-title">Sederhana, Tapi Berarti</span>
+      <span class="music-sub" id="music-sub">Felt Piano &amp; Warm Strings</span>
+    </div>
+
+    <div class="music-controls">
+      <button
+        type="button"
+        id="music-vol-btn"
+        class="music-icon-btn"
+        aria-label="Atur kekerasan suara lagu"
+        title="Volume: Normal"
+      >
+        <span data-icon="volume-2" aria-hidden="true"></span>
+        <span class="vol-badge" id="vol-badge">HI</span>
+      </button>
+
+      <button
+        type="button"
+        id="music-next-btn"
+        class="music-icon-btn"
+        aria-label="Ganti suasana lagu"
+        title="Ganti lagu"
+      >
+        <span data-icon="skip-forward" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN EDITORIAL PHOTO LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-shell">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Tutup pratinjau foto">
+        <span data-icon="x" aria-hidden="true"></span>
+      </button>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Foto sebelumnya">
+          <span data-icon="chevron-left" aria-hidden="true"></span>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="assets/images/nanda/nanda-galeri-01.jpg" alt="" />
+          <figcaption class="lightbox-caption">
+            <span id="lightbox-text"></span>
+            <span id="lightbox-count" class="lightbox-count"></span>
+          </figcaption>
+        </figure>
+
+        <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Foto berikutnya">
+          <span data-icon="chevron-right" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN WHEN LETTER READER MODAL -->
+  <div id="openwhen-reader" class="ow-reader" role="dialog" aria-modal="true" aria-labelledby="ow-reader-title" hidden>
+    <div class="ow-reader-backdrop" id="ow-reader-backdrop"></div>
+    <article class="ow-reader-paper letter-paper letter-ruled">
+      <div class="letter-inset-frame" aria-hidden="true"></div>
+      <div class="letter-paper-corner corner-tl" aria-hidden="true"></div>
+      <div class="letter-paper-corner corner-br" aria-hidden="true"></div>
+      <button type="button" class="ow-reader-close" id="ow-reader-close" aria-label="Tutup surat"><span data-icon="x" aria-hidden="true"></span></button>
+      <p class="ow-reader-label" id="ow-reader-label"></p>
+      <h3 class="ow-reader-title" id="ow-reader-title"></h3>
+      <div class="ow-reader-body" id="ow-reader-body"></div>
+      <p class="ow-reader-sign" id="ow-reader-sign"></p>
+      <div class="ow-reader-foot">
+        <span class="ow-reader-count" id="ow-reader-count"></span>
+        <button type="button" class="ow-reader-next" id="ow-reader-next">Surat berikutnya &rarr;</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- RESUME READING TOAST -->
+  <div class="resume-toast" id="resume-toast" role="status" hidden>
+    <p class="resume-text">Terakhir kamu sampai di <strong id="resume-label"></strong>. Mau lanjut dari situ?</p>
+    <div class="resume-actions">
+      <button type="button" class="resume-btn" id="resume-go">Lanjutkan</button>
+      <button type="button" class="resume-btn resume-btn-ghost" id="resume-dismiss">Dari awal</button>
+    </div>
+    <span class="resume-timer" aria-hidden="true"></span>
+  </div>
+
+  <!-- =========================================================
+       BACK TO TOP BUTTON WITH PROGRESS RING (BOTTOM-RIGHT)
+       ========================================================= -->
+  <button type="button" id="back-to-top" class="back-to-top" data-magnetic aria-label="Kembali ke atas">
+    <svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="ring-track" cx="24" cy="24" r="21" />
+      <circle class="ring-progress" id="ring-progress" cx="24" cy="24" r="21" />
+    </svg>
+    <span class="back-to-top-icon" data-icon="arrow-up" aria-hidden="true"></span>
+  </button>
+
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/music.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>

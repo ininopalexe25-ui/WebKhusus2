@@ -1,0 +1,17 @@
+{
+  "name": "a-little-note-for-nanda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Little Note — for Nanda (Static Keepsake Website + Neon Postgres & Vercel Serverless API)",
+  "scripts": {
+    "dev:static": "python3 -m http.server 8080",
+    "dev": "npx vercel dev",
+    "db:init": "node db/init.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
