@@ -235,6 +235,38 @@ window.NOTE_CONFIG = {
     {
       tag: 'Hal Sederhana',
       text: 'Jangan pernah ngerasa kehadiranmu biasa aja ya, Nanda. Buat orang lain, tawa dan cerita kecilmu bisa bikin satu hari penuh jadi jauh lebih senang.'
+    },
+    {
+      tag: 'Saat Lagi Ragu',
+      text: 'Kalau suatu hari kamu lagi ragu sama kemampuanmu sendiri, ingat lagi semua hal sulit yang ternyata berhasil kamu lewati sampai titik ini, Nanda.'
+    },
+    {
+      tag: 'Buntu Sama Tugas',
+      text: 'Kalau tugas atau revisi lagi bikin buntu, nggak apa-apa menjauh dari layar 15 menit dulu. Minum air, jalan sebentar, nanti idenya pelan-pelan muncul lagi.'
+    },
+    {
+      tag: 'Jaga Kesehatan',
+      text: 'Seberapa pun sibuknya kuliah atau kegiatanmu, jangan sampai lupa makan dan tidur cukup ya, Nanda. Badanmu juga butuh dirawat baik-baik.'
+    },
+    {
+      tag: 'Berhak Bahagia',
+      text: 'Kamu pantas banget dapat hari-hari yang tenang, teman-teman yang suportif, dan rasa bahagia yang nggak perlu kamu ragukan.'
+    },
+    {
+      tag: 'Hari yang Mendung',
+      text: 'Langit nggak selalu cerah tiap hari, dan manusia juga nggak harus selalu kuat tiap jam. Boleh pelan, boleh rehat, lalu jalan lagi saat sudah siap.'
+    },
+    {
+      tag: 'Tentang Salah & Belajar',
+      text: 'Kalau sesekali ada hasil yang belum sesuai harapan, itu bukan akhir apa-apa — cuma bahan belajar biar langkah Nanda berikutnya makin mantap.'
+    },
+    {
+      tag: 'Percaya Proses',
+      text: 'Hal-hal baik sering butuh waktu lebih lama buat tumbuh. Jangan buru-buru menyerah sebelum melihat seindah apa hasil kerja kerasmu sendiri nanti.'
+    },
+    {
+      tag: 'Kamu Hebat, Nanda',
+      text: 'Tetap jalan dengan ritmemu sendiri ya, Nanda. Nggak usah ikut terburu-buru sama dunia — kamu sudah berada di jalur yang baik dan pantas diapresiasi.'
     }
   ],
 

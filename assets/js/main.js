@@ -507,6 +507,7 @@
 
     if (!stage || !nextBtn || !items.length) return;
 
+    var panel = document.getElementById('boost-panel');
     var idx = 0;
     var animating = false;
 
@@ -534,6 +535,11 @@
       var inClass = isPrev ? 'is-enter-left' : 'is-enter-right';
 
       animating = true;
+      if (panel) {
+        panel.classList.remove('is-pulsing');
+        void panel.offsetWidth;
+        panel.classList.add('is-pulsing');
+      }
       stage.classList.add(outClass);
       window.setTimeout(function () {
         render(idx);
@@ -543,7 +549,7 @@
         stage.classList.remove(inClass);
         window.setTimeout(function () {
           animating = false;
-        }, 240);
+        }, 260);
       }, 210);
     }
 
@@ -3090,6 +3096,63 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
+  /**
+   * 3D Tactile Letterpress Flip Cards inside Keep Going (#keep-going).
+   */
+  function initFlipCheerCards() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.flip-cheer-card'));
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      });
+
+      if (hasFinePointer() && !isReducedMotion()) {
+        card.addEventListener('pointermove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var rx = ((e.clientY - rect.top) / (rect.height || 1) - 0.5) * -7;
+          var ry = ((e.clientX - rect.left) / (rect.width || 1) - 0.5) * 7;
+          card.style.setProperty('--tilt-x', rx.toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-y', ry.toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        });
+      }
+    });
+  }
+
+  /**
+   * Tactile antique-brass ink ripple wave on primary keepsake buttons.
+   */
+  function initButtonInkRipples() {
+    if (isReducedMotion()) return;
+    var selector = '.btn-open, .btn-boost, .btn-breathe, .btn-reply, .btn-replay, .btn-finale-heart, .btn-finale-next';
+    var buttons = document.querySelectorAll(selector);
+    if (!buttons.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('pointerdown', function (e) {
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.45;
+        var ripple = document.createElement('span');
+        ripple.className = 'ink-ripple';
+        ripple.setAttribute('aria-hidden', 'true');
+        ripple.style.width = size.toFixed(0) + 'px';
+        ripple.style.height = size.toFixed(0) + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2).toFixed(0) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2).toFixed(0) + 'px';
+        btn.appendChild(ripple);
+        window.setTimeout(function () {
+          if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+        }, 640);
+      });
+    });
+  }
+
   function init() {
     renderStaticIcons();
     initGreeting();
@@ -3104,6 +3167,8 @@
     renderQuotes();
     initOpenWhen();
     initEncouragementBooster();
+    initFlipCheerCards();
+    initButtonInkRipples();
     initLightbox();
     initBreathing();
     initReply();

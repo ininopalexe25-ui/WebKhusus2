@@ -3835,6 +3835,231 @@ body.is-opened .topbar {
   transform: scale(0.97);
 }
 
+.boost-panel.is-pulsing .boost-progress-fill {
+  animation: boostBarPulse 560ms var(--ease-expo);
+}
+
+@keyframes boostBarPulse {
+  0% { filter: brightness(1); }
+  45% { filter: brightness(1.38); }
+  100% { filter: brightness(1); }
+}
+
+/* Tactile Antique-Brass Ink Ripple on Primary Keepsake Buttons */
+.btn-boost,
+.btn-breathe,
+.btn-reply,
+.btn-replay,
+.btn-finale-heart,
+.btn-finale-next {
+  position: relative;
+  overflow: hidden;
+}
+
+.ink-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 224, 198, 0.38) 0%, rgba(212, 163, 115, 0) 70%);
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.92;
+  animation: inkRippleExpand 600ms var(--ease-expo) forwards;
+}
+
+@keyframes inkRippleExpand {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* 3D Tactile Letterpress Flip Cards — Pengingat Harian untuk Nanda */
+.flip-cheer-section {
+  margin-top: clamp(52px, 7vw, 84px);
+}
+
+.flip-cheer-head {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto clamp(28px, 4vw, 42px);
+}
+
+.flip-cheer-heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.flip-cheer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(18px, 2.8vw, 26px);
+}
+
+@media (min-width: 860px) {
+  .flip-cheer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.flip-cheer-card {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  perspective: 1200px;
+  color: inherit;
+}
+
+.flip-cheer-inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 274px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 780ms var(--ease-expo);
+  will-change: transform;
+}
+
+.flip-cheer-card:hover .flip-cheer-inner {
+  transition-duration: 380ms;
+}
+
+.flip-cheer-card.is-flipped .flip-cheer-inner {
+  transform: rotateX(0deg) rotateY(180deg);
+  transition-duration: 780ms;
+}
+
+.flip-cheer-face {
+  grid-area: 1 / 1;
+  position: relative;
+  border-radius: 3px;
+  padding: clamp(24px, 3.2vw, 30px) clamp(20px, 2.8vw, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow 360ms var(--ease-expo), border-color 360ms ease, background-color 460ms ease;
+}
+
+.flip-cheer-face::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid currentColor;
+  opacity: 0.14;
+  pointer-events: none;
+  transition: inset 400ms var(--ease-expo), opacity 320ms ease;
+}
+
+.flip-cheer-card:hover .flip-cheer-face::before {
+  inset: 12px;
+  opacity: 0.26;
+}
+
+.flip-cheer-front {
+  background-color: var(--paper);
+  border: 1px solid rgba(43, 33, 26, 0.12);
+  color: var(--ink);
+  box-shadow: 0 20px 44px -24px rgba(20, 15, 12, 0.28);
+}
+
+.flip-cheer-card:hover .flip-cheer-front {
+  border-color: rgba(181, 110, 75, 0.38);
+  box-shadow: 0 26px 52px -22px rgba(20, 15, 12, 0.34);
+}
+
+.flip-cheer-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, var(--espresso-soft) 0%, var(--espresso) 100%);
+  border: 1px solid rgba(212, 163, 115, 0.34);
+  color: var(--cream);
+  box-shadow: 0 26px 56px -20px rgba(12, 9, 7, 0.56);
+}
+
+.flip-cheer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flip-cheer-roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: rgba(140, 81, 53, 0.52);
+}
+
+.flip-cheer-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 81, 53, 0.32);
+  color: var(--terracotta-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 420ms var(--ease-expo), border-color 280ms ease;
+}
+
+.flip-cheer-card:hover .flip-cheer-icon {
+  transform: scale(1.08) rotate(10deg);
+  border-color: var(--terracotta);
+}
+
+.flip-cheer-icon .icon-svg {
+  width: 17px;
+  height: 17px;
+}
+
+.flip-cheer-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 1.78rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.flip-cheer-back-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.flip-cheer-back-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.8vw, 1.22rem);
+  line-height: 1.56;
+  color: var(--cream);
+}
+
+.flip-cheer-cue {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+  opacity: 0.85;
+}
+
+.flip-cheer-back .flip-cheer-cue {
+  color: var(--brass-bright);
+  opacity: 0.78;
+}
+
 /* ==========================================================================
    EDITORIAL 4-PHOTO GALLERY & DARKROOM PRINTS (#moments)
    ========================================================================== */
@@ -4672,11 +4897,16 @@ body.is-opened .topbar {
 .js .dawn-emblem[data-reveal].is-visible .dawn-horizon { stroke-dashoffset: 0; transition-delay: 80ms; }
 .js .dawn-emblem[data-reveal].is-visible .dawn-arc { stroke-dashoffset: 0; transition-delay: 240ms; }
 .js .dawn-emblem[data-reveal].is-visible .dawn-arc-inner { stroke-dashoffset: 0; transition-delay: 420ms; }
-.js .dawn-emblem[data-reveal].is-visible .dawn-ray-1 { stroke-dashoffset: 0; transition-delay: 560ms; }
+.js .dawn-emblem[data-reveal].is-visible .dawn-ray-1 { stroke-dashoffset: 0; transition-delay: 560ms; animation: dawnRayPulse 4.4s ease-in-out 1.7s infinite; }
 .js .dawn-emblem[data-reveal].is-visible .dawn-ray-2,
-.js .dawn-emblem[data-reveal].is-visible .dawn-ray-3 { stroke-dashoffset: 0; transition-delay: 680ms; }
+.js .dawn-emblem[data-reveal].is-visible .dawn-ray-3 { stroke-dashoffset: 0; transition-delay: 680ms; animation: dawnRayPulse 4.4s ease-in-out 2.15s infinite; }
 .js .dawn-emblem[data-reveal].is-visible .dawn-ray-4,
-.js .dawn-emblem[data-reveal].is-visible .dawn-ray-5 { stroke-dashoffset: 0; transition-delay: 800ms; }
+.js .dawn-emblem[data-reveal].is-visible .dawn-ray-5 { stroke-dashoffset: 0; transition-delay: 800ms; animation: dawnRayPulse 4.4s ease-in-out 2.6s infinite; }
+
+@keyframes dawnRayPulse {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 1; }
+}
 
 .horizon-photo-wrap {
   margin: 0 auto clamp(40px, 6vw, 60px);
@@ -4731,6 +4961,36 @@ body.is-opened .topbar {
   line-height: 1.48;
   color: var(--ink);
   margin-top: 8px;
+}
+
+.wishes-affirmation {
+  position: relative;
+  max-width: 600px;
+  margin: clamp(38px, 5.5vw, 56px) auto 0;
+  padding: clamp(26px, 4vw, 36px) clamp(20px, 4vw, 38px);
+  border-top: 1px solid rgba(140, 81, 53, 0.34);
+  border-bottom: 1px solid rgba(140, 81, 53, 0.34);
+  background: radial-gradient(ellipse 74% 80% at 50% 50%, rgba(255, 253, 249, 0.62), transparent 76%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wishes-affirmation-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+.wishes-affirmation-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.4vw, 1.46rem);
+  line-height: 1.54;
+  color: var(--ink);
 }
 
 /* ==========================================================================
@@ -6327,6 +6587,13 @@ html[data-site-mode='midnight'] .boost-progress { background-color: rgba(245, 23
 html[data-site-mode='midnight'] .btn-boost { background-color: var(--brass); border-color: var(--brass); color: var(--espresso); }
 html[data-site-mode='midnight'] .btn-boost:hover { background-color: var(--brass-bright); border-color: var(--brass-bright); }
 html[data-site-mode='midnight'] .btn-boost-ghost { color: var(--cream); border-color: var(--line-dark-strong); }
+html[data-site-mode='midnight'] .flip-cheer-heading { color: var(--cream); }
+html[data-site-mode='midnight'] .flip-cheer-front { background-color: #211A16; border-color: rgba(212, 163, 115, 0.24); color: var(--cream); box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.65); }
+html[data-site-mode='midnight'] .flip-cheer-roman { color: rgba(212, 163, 115, 0.56); }
+html[data-site-mode='midnight'] .flip-cheer-icon { border-color: rgba(212, 163, 115, 0.36); color: var(--brass-bright); }
+html[data-site-mode='midnight'] .flip-cheer-title { color: var(--cream); }
+html[data-site-mode='midnight'] .flip-cheer-cue { color: var(--brass); }
+html[data-site-mode='midnight'] .flip-cheer-back { background: linear-gradient(155deg, #2B201A 0%, #16100D 100%); border-color: rgba(230, 190, 148, 0.38); }
 
 html[data-site-mode='midnight'] .section-wishes { background: linear-gradient(180deg, #241912 0%, #1A130F 56%, #140F0C 100%); color: var(--cream); }
 html[data-site-mode='midnight'] .wishes-sunbeam { background: radial-gradient(circle, rgba(212, 163, 115, 0.22) 0%, rgba(181, 110, 75, 0.08) 52%, transparent 74%); }
@@ -6334,6 +6601,9 @@ html[data-site-mode='midnight'] .dawn-emblem { color: var(--brass-bright); }
 html[data-site-mode='midnight'] .wishes-prose p { color: var(--cream-muted); }
 html[data-site-mode='midnight'] .wishes-prose p.is-in-focus { color: var(--cream); }
 html[data-site-mode='midnight'] .wishes-prose p:last-child { color: var(--brass-bright); }
+html[data-site-mode='midnight'] .wishes-affirmation { border-color: rgba(212, 163, 115, 0.28); background: radial-gradient(ellipse 74% 80% at 50% 50%, rgba(212, 163, 115, 0.09), transparent 76%); }
+html[data-site-mode='midnight'] .wishes-affirmation-kicker { color: var(--brass); }
+html[data-site-mode='midnight'] .wishes-affirmation-text { color: var(--cream); }
 
 html[data-site-mode='midnight'] .topbar,
 html[data-site-mode='midnight'] .topbar[data-theme='light'] { background-color: rgba(20, 15, 12, 0.86); color: var(--cream); border-bottom-color: var(--line-dark); }
@@ -6750,7 +7020,8 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
 .js .breathe-panel[data-reveal],
 .js .reply-wrap[data-reveal],
 .js .final-epilogue[data-reveal],
-.js .finale-keepsake[data-reveal] {
+.js .finale-keepsake[data-reveal],
+.js .wishes-affirmation[data-reveal] {
   opacity: 0;
   transform: perspective(1150px) rotateX(4deg) translateY(30px) scale(0.98);
   filter: blur(3px);
@@ -6767,10 +7038,23 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
 .js .breathe-panel[data-reveal].is-visible,
 .js .reply-wrap[data-reveal].is-visible,
 .js .final-epilogue[data-reveal].is-visible,
-.js .finale-keepsake[data-reveal].is-visible {
+.js .finale-keepsake[data-reveal].is-visible,
+.js .wishes-affirmation[data-reveal].is-visible {
   opacity: 1;
   transform: perspective(1150px) rotateX(0deg) translateY(0) scale(1);
   filter: blur(0);
+}
+
+.js .flip-cheer-card[data-reveal] {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(8deg) translateY(34px) scale(0.95);
+  transition: opacity 880ms var(--ease-expo), transform 940ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.js .flip-cheer-card[data-reveal].is-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
 }
 
 .js .finale-keepsake[data-reveal] .brass-corner {
@@ -6820,7 +7104,14 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
   .finale-crest.is-heart-bloom .finale-heart-path,
   .finale-crest-star,
   .finale-crest-spark,
-  .btn-finale-heart.is-pulsing .finale-heart-icon {
+  .btn-finale-heart.is-pulsing .finale-heart-icon,
+  .boost-panel.is-pulsing .boost-progress-fill,
+  .ink-ripple,
+  .js .dawn-emblem[data-reveal].is-visible .dawn-ray-1,
+  .js .dawn-emblem[data-reveal].is-visible .dawn-ray-2,
+  .js .dawn-emblem[data-reveal].is-visible .dawn-ray-3,
+  .js .dawn-emblem[data-reveal].is-visible .dawn-ray-4,
+  .js .dawn-emblem[data-reveal].is-visible .dawn-ray-5 {
     animation: none;
   }
 
@@ -6852,6 +7143,8 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
   .js .reply-wrap[data-reveal],
   .js .finale-keepsake[data-reveal],
   .js .finale-keepsake[data-reveal] .brass-corner,
+  .js .flip-cheer-card[data-reveal],
+  .js .wishes-affirmation[data-reveal],
   .js .finale-char,
   .js .finale-stage.is-writing .finale-char,
   .js .finale-sub,
@@ -6892,7 +7185,8 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
 
   .breathe-ring,
   .ow-env-letter,
-  .ow-env-flap {
+  .ow-env-flap,
+  .flip-cheer-inner {
     transition: none;
   }
 
