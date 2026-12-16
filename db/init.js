@@ -18,9 +18,12 @@ function loadLocalEnv() {
 async function main() {
   loadLocalEnv();
 
-  const dbUrl = process.env.DATABASE_URL;
+  const dbUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .trim();
   if (!dbUrl) {
-    console.error('Error: DATABASE_URL belum diatur. Isi DATABASE_URL dari Neon Console ke file .env.local atau environment variable.');
+    console.error('Error: DATABASE_URL belum diatur. Isi DATABASE_URL dari Neon project WebKhusus2 ke file .env.local atau environment variable.');
     process.exit(1);
   }
 

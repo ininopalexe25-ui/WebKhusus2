@@ -35,9 +35,8 @@ Dibangun dengan HTML, CSS, dan JavaScript murni tanpa *build step* frontend, dil
 
 ## Panduan Hosting (Neon Postgres + GitHub + Vercel)
 
-1. **Neon Postgres (Database):**
-   - Buat proyek baru di [console.neon.tech](https://console.neon.tech) (pilih region terdekat seperti **Singapore / ap-southeast-1**).
-   - Salin **Connection String** (*Pooled connection*, format `postgresql://...sslmode=require`).
+1. **Neon Postgres (Database `WebKhusus2`):**
+   - Di proyek **`WebKhusus2`** pada [console.neon.tech](https://console.neon.tech), buka tombol **Connect** dan salin **Connection String** (*Pooled connection*, format `postgresql://...sslmode=require`).
    - *(Opsional)* Jalankan isi `db/schema.sql` di **Neon SQL Editor** — atau biarkan saja, karena endpoint API otomatis membuat tabel `replies` dan `interactions` saat pertama kali diakses.
 2. **GitHub (Repositori):**
    - Buat repositori baru di GitHub (disarankan **Private** karena berisi foto personal).

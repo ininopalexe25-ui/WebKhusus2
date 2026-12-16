@@ -10,8 +10,13 @@ let cachedSql = null;
 let cachedUrl = '';
 let schemaPromise = null;
 
+function getDatabaseUrl() {
+  const raw = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '').trim();
+  return raw.replace(/^['"]|['"]$/g, '').trim();
+}
+
 function getSql() {
-  const url = (process.env.DATABASE_URL || '').trim();
+  const url = getDatabaseUrl();
   if (!url) return null;
   if (!cachedSql || cachedUrl !== url) {
     cachedUrl = url;
