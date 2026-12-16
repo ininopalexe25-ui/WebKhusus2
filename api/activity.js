@@ -12,7 +12,10 @@ const ALLOWED_EVENTS = new Set([
   'opened_note',
   'open_when',
   'heart_touch',
-  'final_seal'
+  'final_seal',
+  'scratch_reveal',
+  'star_wish',
+  'keepsake_download'
 ]);
 
 module.exports = async function handler(req, res) {

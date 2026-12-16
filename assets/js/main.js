@@ -1920,6 +1920,181 @@
       });
     }
 
+    var downloadBtn = document.getElementById('finale-download-btn');
+    var downloadLabel = document.getElementById('finale-download-label');
+    var downloadTimer = null;
+
+    function wrapCanvasLines(ctx2d, text, maxWidth) {
+      var words = String(text || '').trim().split(/\s+/);
+      var lines = [];
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (ctx2d.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function downloadKeepsakePng() {
+      var item = notes[current] || notes[0];
+      var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      ready.then(function () {
+        var c = document.createElement('canvas');
+        c.width = 1200;
+        c.height = 1500;
+        var g = c.getContext('2d');
+        if (!g) return;
+
+        var mode = getCurrentSiteMode();
+        var bgTop = mode === 'senja' ? '#231413' : mode === 'botanical' ? '#15211B' : '#1A1411';
+        var bgBot = mode === 'senja' ? '#160B0A' : mode === 'botanical' ? '#0D1511' : '#110C0A';
+        var accent = mode === 'senja' ? '#E09C78' : mode === 'botanical' ? '#CBB286' : '#D4A373';
+        var accentBright = mode === 'senja' ? '#F2BA9A' : mode === 'botanical' ? '#DFCA9F' : '#E6BE94';
+
+        // Velvet backdrop & candlelight aura
+        var bgGrad = g.createLinearGradient(0, 0, 0, c.height);
+        bgGrad.addColorStop(0, bgTop);
+        bgGrad.addColorStop(1, bgBot);
+        g.fillStyle = bgGrad;
+        g.fillRect(0, 0, c.width, c.height);
+
+        var aura = g.createRadialGradient(600, 560, 40, 600, 560, 560);
+        aura.addColorStop(0, 'rgba(212, 163, 115, 0.20)');
+        aura.addColorStop(0.55, 'rgba(181, 110, 75, 0.06)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        g.fillStyle = aura;
+        g.fillRect(0, 0, c.width, c.height);
+
+        // Outer & inner hairline frames + antique corners
+        g.strokeStyle = 'rgba(212, 163, 115, 0.36)';
+        g.lineWidth = 2;
+        g.strokeRect(64, 64, 1072, 1372);
+        g.strokeStyle = 'rgba(212, 163, 115, 0.16)';
+        g.lineWidth = 1.5;
+        g.strokeRect(86, 86, 1028, 1328);
+
+        g.strokeStyle = accentBright;
+        g.lineWidth = 3;
+        var cs = 28;
+        [[64, 64, 1, 1], [1136, 64, -1, 1], [64, 1436, 1, -1], [1136, 1436, -1, -1]].forEach(function (pt) {
+          g.beginPath();
+          g.moveTo(pt[0] + pt[2] * cs, pt[1]);
+          g.lineTo(pt[0], pt[1]);
+          g.lineTo(pt[0], pt[1] + pt[3] * cs);
+          g.stroke();
+        });
+
+        // Subtle ambient golden stars
+        g.fillStyle = 'rgba(230, 190, 148, 0.25)';
+        [[210, 260, 2.5], [970, 310, 2.2], [260, 1120, 2], [930, 1080, 2.5], [600, 345, 3]].forEach(function (st) {
+          g.beginPath();
+          g.arc(st[0], st[1], st[2], 0, Math.PI * 2);
+          g.fill();
+        });
+
+        // Top colophon
+        g.textAlign = 'center';
+        g.fillStyle = accent;
+        g.font = '500 22px "DM Sans", sans-serif';
+        g.fillText('FOR NANDA  \u00B7  A LITTLE NOTE', 600, 220);
+
+        // Symmetrical copperplate heart crest
+        g.save();
+        g.translate(600, 445);
+        g.strokeStyle = accentBright;
+        g.fillStyle = 'rgba(196, 126, 94, 0.16)';
+        g.lineWidth = 2.6;
+        g.beginPath();
+        g.moveTo(0, -18);
+        g.bezierCurveTo(-18, -54, -80, -52, -80, -8);
+        g.bezierCurveTo(-80, 28, -36, 50, 0, 76);
+        g.bezierCurveTo(36, 50, 80, 28, 80, -8);
+        g.bezierCurveTo(80, -52, 18, -54, 0, -18);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        // Wings
+        g.strokeStyle = 'rgba(212, 163, 115, 0.52)';
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.moveTo(-250, 16);
+        g.bezierCurveTo(-185, 16, -145, 14, -108, -2);
+        g.moveTo(250, 16);
+        g.bezierCurveTo(185, 16, 145, 14, 108, -2);
+        g.stroke();
+        g.restore();
+
+        // Calligraphic headline (extra word spacing for sweeping script capitals)
+        var scriptFont = window.getComputedStyle(scriptEl).fontFamily || '"Mrs Saint Delafield", cursive';
+        g.fillStyle = '#F5EFE6';
+        g.font = '400 132px ' + scriptFont;
+        var spacedScript = String(item.script || 'I love you, Nanda.').replace(/\s+/g, '  ');
+        var scriptLines = wrapCanvasLines(g, spacedScript, 920);
+        var sy = scriptLines.length > 1 ? 690 : 735;
+        scriptLines.forEach(function (ln, li) {
+          g.fillText(ln.replace(/\s+/g, '  '), 600, sy + li * 138);
+        });
+
+        // Copperplate swash underline
+        var swashY = sy + scriptLines.length * 138 - 44;
+        g.strokeStyle = accent;
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(390, swashY);
+        g.bezierCurveTo(510, swashY - 16, 690, swashY - 16, 810, swashY);
+        g.stroke();
+
+        // Italic subtitle
+        g.fillStyle = 'rgba(245, 239, 230, 0.84)';
+        g.font = 'italic 400 38px "Cormorant Garamond", Georgia, serif';
+        var subLines = wrapCanvasLines(g, '\u201C' + (item.sub || '') + '\u201D', 820);
+        var subStart = swashY + 86;
+        subLines.forEach(function (ln, li) {
+          g.fillText(ln, 600, subStart + li * 56);
+        });
+
+        // Bottom colophon
+        g.strokeStyle = 'rgba(212, 163, 115, 0.28)';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(460, 1265);
+        g.lineTo(740, 1265);
+        g.stroke();
+
+        g.fillStyle = accent;
+        g.font = '500 20px "DM Sans", sans-serif';
+        g.fillText('A LITTLE NOTE FOR NANDA  \u00B7  ' + new Date().getFullYear(), 600, 1325);
+
+        var link = document.createElement('a');
+        link.download = 'a-little-note-for-nanda.png';
+        link.href = c.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        if (downloadLabel) {
+          if (downloadTimer) window.clearTimeout(downloadTimer);
+          downloadLabel.textContent = 'Tersimpan \u2713';
+          downloadTimer = window.setTimeout(function () {
+            downloadLabel.textContent = 'Simpan Kartu';
+            downloadTimer = null;
+          }, 2200);
+        }
+        trackActivity('keepsake_download', item.script || 'I love you, Nanda.');
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', downloadKeepsakePng);
+    }
+
     box.addEventListener('pointerenter', function () {
       isPaused = true;
       stopAutoCycle();
@@ -1979,6 +2154,7 @@
   function initMusicPlayer() {
     var playerEl = document.getElementById('music-player');
     var toggleBtn = document.getElementById('music-toggle-btn');
+    var rainBtn = document.getElementById('music-rain-btn');
     var volBtn = document.getElementById('music-vol-btn');
     var volBadge = document.getElementById('vol-badge');
     var nextBtn = document.getElementById('music-next-btn');
@@ -2000,6 +2176,12 @@
         toggleBtn.setAttribute('aria-pressed', state.isPlaying ? 'true' : 'false');
         toggleBtn.setAttribute('aria-label', state.isPlaying ? 'Jeda musik latar' : 'Putar musik latar');
       }
+      if (rainBtn) {
+        var rainOn = Boolean(state.rainEnabled);
+        rainBtn.classList.toggle('is-active', rainOn);
+        rainBtn.setAttribute('aria-pressed', rainOn ? 'true' : 'false');
+        rainBtn.title = rainOn ? 'Suara hujan: Aktif' : 'Suara hujan pelan';
+      }
       if (titleEl) titleEl.textContent = state.title || '';
       if (subEl) subEl.textContent = state.subtitle || '';
       if (nextBtn) nextBtn.hidden = !state.canSwitchTrack;
@@ -2011,6 +2193,9 @@
     syncUI(engine.getState());
 
     if (toggleBtn) toggleBtn.addEventListener('click', function () { engine.toggle(); });
+    if (rainBtn && typeof engine.toggleRain === 'function') {
+      rainBtn.addEventListener('click', function () { engine.toggleRain(); });
+    }
     if (volBtn && typeof engine.cycleVolume === 'function') {
       volBtn.addEventListener('click', function () { engine.cycleVolume(); });
     }
@@ -3153,6 +3338,507 @@
     });
   }
 
+  /**
+   * Auto-Read Story Mode — Gentle cinematic auto-scroll with instant user override.
+   */
+  function initStoryMode() {
+    var btn = document.getElementById('story-mode-btn');
+    var labelEl = document.getElementById('story-btn-label');
+    if (!btn) return;
+
+    var running = false;
+    var rafId = null;
+    var lastTime = 0;
+    var speedPxPerSec = 44;
+
+    function stop() {
+      if (!running) return;
+      running = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      btn.classList.remove('is-active');
+      btn.setAttribute('aria-pressed', 'false');
+      if (labelEl) labelEl.textContent = 'Cerita';
+    }
+
+    function step(now) {
+      if (!running) return;
+      if (!lastTime) lastTime = now;
+      var dt = Math.min(0.06, (now - lastTime) / 1000);
+      lastTime = now;
+
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var curY = window.scrollY || window.pageYOffset || 0;
+      if (curY >= maxScroll - 2 || document.body.classList.contains('menu-open')) {
+        stop();
+        return;
+      }
+      window.scrollTo({ top: curY + speedPxPerSec * dt, behavior: 'instant' });
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    function start() {
+      if (isReducedMotion()) return;
+      if (!document.body.classList.contains('is-opened')) return;
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if ((window.scrollY || 0) >= maxScroll - 8) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      running = true;
+      lastTime = 0;
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      if (labelEl) labelEl.textContent = 'Jeda';
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    btn.addEventListener('click', function () {
+      if (running) stop();
+      else start();
+    });
+
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', function (e) {
+      if (running && !btn.contains(e.target)) stop();
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (!running) return;
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' ', 'Escape'].indexOf(e.key) !== -1) {
+        stop();
+      }
+    });
+  }
+
+  /**
+   * Kartu Gosok Foil Emas — Interactive Scratch-to-Reveal Secret Note.
+   */
+  function initScratchCard() {
+    var card = document.getElementById('scratch-card');
+    var canvas = document.getElementById('scratch-canvas');
+    var kickerEl = document.getElementById('scratch-kicker');
+    var titleEl = document.getElementById('scratch-title');
+    var bodyEl = document.getElementById('scratch-body');
+    var hintEl = document.getElementById('scratch-hint');
+    var revealBtn = document.getElementById('scratch-reveal-btn');
+    var resetBtn = document.getElementById('scratch-reset-btn');
+    if (!card || !canvas) return;
+
+    var secret = CONFIG.scratchSecret || {};
+    if (kickerEl && secret.kicker) kickerEl.textContent = secret.kicker;
+    if (titleEl && secret.title) titleEl.textContent = secret.title;
+    if (bodyEl && secret.body) bodyEl.textContent = secret.body;
+
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var revealed = false;
+    var loggedOnce = false;
+    var drawing = false;
+    var lastPt = null;
+    var lastCheck = 0;
+
+    function paintFoil() {
+      var rect = card.getBoundingClientRect();
+      width = Math.max(240, Math.round(rect.width || 480));
+      height = Math.max(190, Math.round(rect.height || 230));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Brushed antique-gold metallic foil gradient
+      var grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, '#D4A876');
+      grad.addColorStop(0.28, '#E6C296');
+      grad.addColorStop(0.55, '#B78452');
+      grad.addColorStop(0.8, '#DFB788');
+      grad.addColorStop(1, '#A97546');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Subtle brushed metallic grain lines
+      ctx.strokeStyle = 'rgba(255, 245, 232, 0.14)';
+      ctx.lineWidth = 1;
+      for (var y = 3; y < height; y += 5) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y + (y % 2 === 0 ? 1 : -1));
+        ctx.stroke();
+      }
+
+      // Embossed hairline frame
+      ctx.strokeStyle = 'rgba(72, 42, 20, 0.34)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(12, 12, width - 24, height - 24);
+
+      // Embossed monogram seal + prompt
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(54, 31, 16, 0.72)';
+      ctx.font = 'italic 500 38px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('N', width * 0.5, height * 0.42);
+
+      ctx.strokeStyle = 'rgba(54, 31, 16, 0.36)';
+      ctx.beginPath();
+      ctx.arc(width * 0.5, height * 0.42, 27, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.font = '500 11px "DM Sans", sans-serif';
+      ctx.fillStyle = 'rgba(43, 25, 13, 0.8)';
+      ctx.fillText('GOSOK PELAN DI SINI', width * 0.5, height * 0.72);
+    }
+
+    function finishReveal() {
+      if (revealed) return;
+      revealed = true;
+      drawing = false;
+      card.classList.add('is-revealed');
+      if (hintEl) hintEl.textContent = 'Pesan rahasia terbuka untuk Nanda.';
+      if (revealBtn) revealBtn.hidden = true;
+      if (resetBtn) resetBtn.hidden = false;
+      if (!loggedOnce) {
+        loggedOnce = true;
+        trackActivity('scratch_reveal', 'gold_foil_card');
+      }
+    }
+
+    function resetFoil() {
+      revealed = false;
+      card.classList.remove('is-revealed');
+      paintFoil();
+      if (hintEl) hintEl.textContent = 'Geser jari atau kursor di atas foil emas';
+      if (revealBtn) revealBtn.hidden = false;
+      if (resetBtn) resetBtn.hidden = true;
+    }
+
+    function checkProgress() {
+      var now = Date.now();
+      if (now - lastCheck < 140) return;
+      lastCheck = now;
+      try {
+        var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        var cleared = 0;
+        var total = 0;
+        for (var i = 3; i < imgData.length; i += 64) {
+          total += 1;
+          if (imgData[i] < 40) cleared += 1;
+        }
+        if (total > 0 && cleared / total >= 0.4) {
+          finishReveal();
+        }
+      } catch (_err) {
+        /* ignore */
+      }
+    }
+
+    function getLocalPoint(e) {
+      var rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function scratchTo(pt) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 44;
+      ctx.beginPath();
+      if (lastPt) {
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      } else {
+        ctx.arc(pt.x, pt.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      lastPt = pt;
+      checkProgress();
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      if (revealed) return;
+      drawing = true;
+      lastPt = null;
+      if (typeof canvas.setPointerCapture === 'function') {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_err) {}
+      }
+      scratchTo(getLocalPoint(e));
+    });
+
+    canvas.addEventListener('pointermove', function (e) {
+      if (!drawing || revealed) return;
+      scratchTo(getLocalPoint(e));
+    });
+
+    function endScratch() {
+      drawing = false;
+      lastPt = null;
+    }
+
+    canvas.addEventListener('pointerup', endScratch);
+    canvas.addEventListener('pointercancel', endScratch);
+
+    if (revealBtn) revealBtn.addEventListener('click', finishReveal);
+    if (resetBtn) resetBtn.addEventListener('click', resetFoil);
+
+    if (isReducedMotion()) {
+      finishReveal();
+    } else {
+      paintFoil();
+      window.addEventListener('resize', function () {
+        if (!revealed) paintFoil();
+      }, { passive: true });
+    }
+  }
+
+  /**
+   * Langit Bintang Harapan — Interactive Constellation Wishes Canvas.
+   */
+  function initConstellationWishes() {
+    var box = document.getElementById('constellation-box');
+    var canvas = document.getElementById('constellation-canvas');
+    var countEl = document.getElementById('constellation-count');
+    var wishEl = document.getElementById('constellation-wish');
+    var addBtn = document.getElementById('constellation-add-btn');
+    var resetBtn = document.getElementById('constellation-reset-btn');
+    if (!box || !canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var wishes = Array.isArray(CONFIG.constellationWishes) && CONFIG.constellationWishes.length
+      ? CONFIG.constellationWishes
+      : ['Semoga semua doa baik selalu menyertai langkahmu, Nanda.'];
+
+    var defaultPositions = [
+      [0.14, 0.62], [0.24, 0.34], [0.35, 0.56], [0.45, 0.28], [0.54, 0.52],
+      [0.64, 0.32], [0.73, 0.64], [0.81, 0.36], [0.88, 0.58], [0.50, 0.18]
+    ];
+
+    var width = 0;
+    var height = 0;
+    var active = false;
+    var rafId = null;
+    var bgStars = [];
+    var litStars = [];
+    var ripples = [];
+    var loggedStart = false;
+    var loggedComplete = false;
+
+    function initBgStars() {
+      bgStars = [];
+      for (var i = 0; i < 42; i++) {
+        bgStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.6 + Math.random() * 1.15,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.001 + Math.random() * 0.002
+        });
+      }
+    }
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      var newW = Math.max(260, Math.round(rect.width || 600));
+      var newH = Math.max(220, Math.round(rect.height || 290));
+      if (newW === width && newH === height && bgStars.length) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = newW;
+      height = newH;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initBgStars();
+    }
+
+    function updateCaption(text) {
+      if (countEl) countEl.textContent = litStars.length + ' / ' + wishes.length + ' bintang';
+      if (resetBtn) resetBtn.hidden = litStars.length === 0;
+      if (addBtn) {
+        addBtn.disabled = litStars.length >= wishes.length;
+      }
+      if (!wishEl) return;
+      wishEl.classList.add('is-changing');
+      window.setTimeout(function () {
+        wishEl.textContent = text;
+        wishEl.classList.remove('is-changing');
+      }, 150);
+    }
+
+    function addStar(nx, ny) {
+      if (litStars.length >= wishes.length) {
+        ripples.push({ x: nx * width, y: ny * height, r: 4, maxR: 36, alpha: 0.75 });
+        return;
+      }
+      var idx = litStars.length;
+      litStars.push({
+        nx: Math.max(0.06, Math.min(0.94, nx)),
+        ny: Math.max(0.12, Math.min(0.88, ny)),
+        born: performance.now()
+      });
+      ripples.push({ x: nx * width, y: ny * height, r: 4, maxR: 44, alpha: 0.9 });
+      updateCaption('\u201C' + wishes[idx] + '\u201D');
+
+      if (!loggedStart) {
+        loggedStart = true;
+        trackActivity('star_wish', 'first_star');
+      } else if (litStars.length === wishes.length && !loggedComplete) {
+        loggedComplete = true;
+        trackActivity('star_wish', 'all_10_stars');
+      }
+      if (!active) drawFrame(performance.now());
+    }
+
+    function drawFourPointStar(x, y, outerR, alpha) {
+      var innerR = outerR * 0.34;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.beginPath();
+      for (var i = 0; i < 8; i++) {
+        var r = i % 2 === 0 ? outerR : innerR;
+        var a = (i * Math.PI) / 4 - Math.PI / 2;
+        var px = Math.cos(a) * r;
+        var py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(242, 206, 162, ' + alpha.toFixed(3) + ')';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFrame(time) {
+      ctx.clearRect(0, 0, width, height);
+
+      // Ambient twilight background stars
+      for (var i = 0; i < bgStars.length; i++) {
+        var s = bgStars[i];
+        var tw = isReducedMotion() ? 0.5 : 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * s.speed + s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(245, 239, 230, ' + (tw * 0.45).toFixed(3) + ')';
+        ctx.fill();
+      }
+
+      // Constellation connecting hairlines
+      if (litStars.length > 1) {
+        ctx.strokeStyle = 'rgba(212, 163, 115, 0.44)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (var j = 0; j < litStars.length; j++) {
+          var sx = litStars[j].nx * width;
+          var sy = litStars[j].ny * height;
+          if (j === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      }
+
+      // Ripples
+      for (var r = ripples.length - 1; r >= 0; r--) {
+        var rp = ripples[r];
+        rp.r += 1.25;
+        rp.alpha -= 0.025;
+        if (rp.alpha <= 0 || rp.r >= rp.maxR) {
+          ripples.splice(r, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(230, 190, 148, ' + rp.alpha.toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Lit wish stars
+      for (var k = 0; k < litStars.length; k++) {
+        var st = litStars[k];
+        var lx = st.nx * width;
+        var ly = st.ny * height;
+        var age = Math.max(0.05, Math.min(1, (time - st.born) / 480));
+        var pulse = isReducedMotion() ? 1 : 0.9 + 0.14 * Math.sin(time * 0.003 + k);
+
+        var glow = ctx.createRadialGradient(lx, ly, 0, lx, ly, 20 * age);
+        glow.addColorStop(0, 'rgba(230, 190, 148, 0.46)');
+        glow.addColorStop(1, 'rgba(230, 190, 148, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 20 * age, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawFourPointStar(lx, ly, 8.2 * age * pulse, 0.95);
+      }
+    }
+
+    function tick(time) {
+      if (!active) return;
+      drawFrame(time);
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    canvas.addEventListener('click', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      var nx = (e.clientX - rect.left) / (rect.width || 1);
+      var ny = (e.clientY - rect.top) / (rect.height || 1);
+      addStar(nx, ny);
+    });
+
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        var pos = defaultPositions[litStars.length % defaultPositions.length];
+        addStar(pos[0], pos[1]);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        litStars = [];
+        ripples = [];
+        updateCaption('Sentuh titik mana saja di langit malam ini untuk menyalakan bintang pertama, Nanda.');
+        if (!active) drawFrame(performance.now());
+      });
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    drawFrame(performance.now());
+
+    if (!isReducedMotion() && 'IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              if (!active) {
+                active = true;
+                resize();
+                rafId = window.requestAnimationFrame(tick);
+              }
+            } else {
+              active = false;
+              if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      obs.observe(box);
+    }
+  }
+
   function init() {
     renderStaticIcons();
     initGreeting();
@@ -3169,6 +3855,9 @@
     initEncouragementBooster();
     initFlipCheerCards();
     initButtonInkRipples();
+    initStoryMode();
+    initScratchCard();
+    initConstellationWishes();
     initLightbox();
     initBreathing();
     initReply();

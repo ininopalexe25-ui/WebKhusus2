@@ -341,6 +341,27 @@ window.NOTE_CONFIG = {
     }
   ],
 
+  /* Kartu Gosok Foil Emas — Pesan Rahasia Kecil untuk Nanda */
+  scratchSecret: {
+    kicker: 'Pesan Rahasia Terbuka',
+    title: 'Terima kasih sudah tetap jadi Nanda yang hangat.',
+    body: 'Di hari apa pun yang lagi kamu jalani — entah lagi semangat, lagi capek, atau lagi diam-diam mikirin banyak hal — ingat selalu kalau kehadiranmu berarti banget dan selalu ada doa baik buat kamu.'
+  },
+
+  /* Langit Bintang Harapan — 10 Doa Kecil saat Nanda Menyalakan Bintang */
+  constellationWishes: [
+    'Semoga setiap pagi Nanda selalu dimulai dengan hati yang tenang dan ringan.',
+    'Semoga urusan kuliah, tugas, dan revisi Nanda selalu dimudahkan jalannya.',
+    'Semoga selalu dipertemukan dengan teman-teman dan lingkungan yang suportif.',
+    'Semoga saat lagi lelah, Nanda selalu punya ruang aman untuk rehat sebentar.',
+    'Semoga kesehatan dan waktu istirahat Nanda selalu terjaga baik-baik.',
+    'Semoga hal-hal kecil yang bikin kamu senyum semakin sering datang tanpa diduga.',
+    'Semoga setiap usaha yang sedang Nanda perjuangkan berbuah hasil yang membanggakan.',
+    'Semoga rasa ragu pelan-pelan berubah jadi rasa percaya diri yang kuat.',
+    'Semoga semua kenangan baik yang pernah ada tetap jadi pengingat hangat di hati.',
+    'Sepuluh bintang menyala — semoga seluruh doa baik ini selalu menyertai langkahmu, Nanda.'
+  ],
+
   /* Finale Penutup — Animasi Kaligrafi "I Love You" & Ungkapan Hati di Bagian Akhir
      Pesan pertama selalu tampil sebagai pembuka utama saat sampai di akhir halaman. */
   finaleNotes: [

@@ -270,6 +270,10 @@
     var dryBus = null;
     var wetBus = null;
     var audioEl = null;
+    var rainEnabled = false;
+    var rainGain = null;
+    var rainSource = null;
+    var rainLfo = null;
 
     var isPlaying = false;
     var trackIndex = 0;
@@ -300,7 +304,8 @@
           title: customTitle,
           subtitle: 'Custom Soundtrack',
           canSwitchTrack: false,
-          volumeLevel: volumeIndex
+          volumeLevel: volumeIndex,
+          rainEnabled: rainEnabled
         };
       }
       var track = TRACKS[trackIndex] || TRACKS[0];
@@ -309,7 +314,8 @@
         title: track.title,
         subtitle: track.subtitle,
         canSwitchTrack: TRACKS.length > 1,
-        volumeLevel: volumeIndex
+        volumeLevel: volumeIndex,
+        rainEnabled: rainEnabled
       };
     }
 
@@ -695,6 +701,91 @@
       notify();
     }
 
+    function createSoftRainBuffer(audioCtx) {
+      var rate = audioCtx.sampleRate;
+      var length = Math.floor(rate * 4.5);
+      var buf = audioCtx.createBuffer(2, length, rate);
+      for (var ch = 0; ch < 2; ch++) {
+        var data = buf.getChannelData(ch);
+        var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (var i = 0; i < length; i++) {
+          var white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          var pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+          b6 = white * 0.115926;
+          var droplet = Math.random() < 0.00055 ? (Math.random() - 0.5) * 0.22 : 0;
+          data[i] = Math.max(-1, Math.min(1, pink + droplet));
+        }
+      }
+      return buf;
+    }
+
+    function ensureRainBus() {
+      if (rainGain && rainSource) return true;
+      if (!ensureAudioContext() || !ctx) return false;
+      try {
+        var src = ctx.createBufferSource();
+        src.buffer = createSoftRainBuffer(ctx);
+        src.loop = true;
+
+        var hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 180;
+
+        var lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 1750;
+        lp.Q.value = 0.45;
+
+        var lfo = ctx.createOscillator();
+        var lfoGain = ctx.createGain();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.11;
+        lfoGain.gain.value = 260;
+        lfo.connect(lfoGain);
+        lfoGain.connect(lp.frequency);
+
+        var gain = ctx.createGain();
+        gain.gain.value = 0.0001;
+
+        src.connect(hp);
+        hp.connect(lp);
+        lp.connect(gain);
+        gain.connect(ctx.destination);
+
+        src.start();
+        lfo.start();
+        rainSource = src;
+        rainLfo = lfo;
+        rainGain = gain;
+        return true;
+      } catch (_err) {
+        return false;
+      }
+    }
+
+    function toggleRain() {
+      if (!ensureRainBus() || !ctx || !rainGain) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(function () {});
+      }
+      rainEnabled = !rainEnabled;
+      var now = ctx.currentTime;
+      rainGain.gain.cancelScheduledValues(now);
+      rainGain.gain.setValueAtTime(Math.max(0.0001, rainGain.gain.value), now);
+      if (rainEnabled) {
+        rainGain.gain.linearRampToValueAtTime(0.24, now + 1.1);
+      } else {
+        rainGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+      }
+      notify();
+    }
+
     function onStateChange(fn) {
       if (typeof fn === 'function') listeners.push(fn);
     }
@@ -705,6 +796,7 @@
       toggle: toggle,
       nextTrack: nextTrack,
       cycleVolume: cycleVolume,
+      toggleRain: toggleRain,
       getState: getState,
       onStateChange: onStateChange
     };

@@ -1056,14 +1056,24 @@ body.is-opened .topbar {
 .brand-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
   color: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity 200ms ease;
+}
+
+@media (min-width: 480px) {
+  .brand-wordmark {
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+  }
 }
 
 .brand-dot {
@@ -1101,7 +1111,26 @@ body.is-opened .topbar {
 .topbar-actions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+}
+
+@media (min-width: 480px) {
+  .topbar-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-inner {
+    gap: 8px;
+  }
+
+  .mode-btn,
+  .menu-btn,
+  .story-btn {
+    padding: 6px 9px;
+    gap: 6px;
+  }
 }
 
 .mode-picker {
@@ -1109,7 +1138,8 @@ body.is-opened .topbar {
 }
 
 .mode-btn,
-.menu-btn {
+.menu-btn,
+.story-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1123,13 +1153,61 @@ body.is-opened .topbar {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 240ms ease, border-color 240ms ease, transform 220ms var(--ease-expo);
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms var(--ease-expo);
 }
 
 .mode-btn:hover,
-.menu-btn:hover {
+.menu-btn:hover,
+.story-btn:hover {
   background-color: rgba(212, 163, 115, 0.15);
   border-color: var(--brass);
+}
+
+.story-btn {
+  padding: 7px 10px;
+}
+
+.story-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-btn-icon .icon-svg {
+  width: 12px;
+  height: 12px;
+}
+
+.story-icon-pause {
+  display: none;
+}
+
+.story-btn.is-active {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--espresso);
+}
+
+.story-btn.is-active .story-icon-play {
+  display: none;
+}
+
+.story-btn.is-active .story-icon-pause {
+  display: inline-flex;
+}
+
+.story-btn-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .story-btn {
+    padding: 7px 13px;
+  }
+
+  .story-btn-label {
+    display: inline;
+  }
 }
 
 .mode-swatch-dot {
@@ -4651,6 +4729,150 @@ body.is-opened .topbar {
   color: var(--ink-muted);
 }
 
+/* Kartu Gosok Foil Emas — Scratch-to-Reveal Secret Note */
+.scratch-wrap {
+  max-width: 580px;
+  margin: clamp(46px, 6.5vw, 72px) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.scratch-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.scratch-heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 3.4vw, 2.2rem);
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.scratch-card {
+  position: relative;
+  width: 100%;
+  min-height: 236px;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--paper);
+  border: 1px solid rgba(140, 81, 53, 0.28);
+  box-shadow: 0 26px 56px -24px rgba(43, 33, 26, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 38px) clamp(22px, 4.5vw, 40px);
+}
+
+.scratch-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(181, 110, 75, 0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scratch-secret {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  user-select: text;
+}
+
+.scratch-secret-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+.scratch-secret-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.38rem, 2.6vw, 1.72rem);
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.scratch-secret-body {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-muted);
+  max-width: 460px;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 720ms var(--ease-expo);
+}
+
+.scratch-card.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-footer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scratch-hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+}
+
+.scratch-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-scratch-ghost {
+  padding: 8px 16px;
+  border-radius: 3px;
+  border: 1px solid var(--line-light-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.btn-scratch-ghost:hover {
+  background-color: rgba(181, 110, 75, 0.12);
+  border-color: var(--terracotta);
+}
+
+.btn-scratch-ghost[hidden] {
+  display: none;
+}
+
 /* Open When Letter Reader Modal */
 .ow-reader {
   position: fixed;
@@ -4991,6 +5213,167 @@ body.is-opened .topbar {
   font-size: clamp(1.22rem, 2.4vw, 1.46rem);
   line-height: 1.54;
   color: var(--ink);
+}
+
+/* Langit Bintang Harapan — Interactive Constellation Wishes */
+.constellation-box {
+  position: relative;
+  max-width: 660px;
+  margin: clamp(44px, 6vw, 68px) auto 0;
+  padding: clamp(28px, 4.4vw, 44px) clamp(20px, 4vw, 38px);
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse 72% 64% at 50% 35%, rgba(212, 163, 115, 0.14) 0%, rgba(26, 20, 17, 0.94) 72%),
+    #140F0C;
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  box-shadow: 0 32px 68px -26px rgba(20, 15, 12, 0.56);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.constellation-box::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(212, 163, 115, 0.14);
+  pointer-events: none;
+}
+
+.constellation-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.constellation-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.constellation-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+  line-height: 1.18;
+  color: var(--cream);
+}
+
+.constellation-sky-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 163, 115, 0.22);
+  background: radial-gradient(ellipse 80% 72% at 50% 42%, #241B17 0%, #120D0B 100%);
+}
+
+.constellation-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 34vw, 290px);
+  cursor: crosshair;
+}
+
+.constellation-count {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.constellation-wish {
+  position: relative;
+  z-index: 1;
+  min-height: 3.1em;
+  max-width: 520px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.1vw, 1.32rem);
+  line-height: 1.52;
+  color: var(--cream-muted);
+  transition: opacity 220ms ease, transform 240ms var(--ease-expo);
+}
+
+.constellation-wish.is-changing {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.constellation-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-constellation,
+.btn-constellation-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, opacity 240ms ease;
+}
+
+.btn-constellation {
+  border: 1px solid var(--brass);
+  background-color: var(--brass);
+  color: var(--espresso);
+}
+
+.btn-constellation:hover:not(:disabled) {
+  background-color: var(--brass-bright);
+  border-color: var(--brass-bright);
+}
+
+.btn-constellation:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-constellation-ghost {
+  border: 1px solid rgba(212, 163, 115, 0.36);
+  background: transparent;
+  color: var(--cream);
+}
+
+.btn-constellation-ghost:hover {
+  background-color: rgba(212, 163, 115, 0.14);
+  border-color: var(--brass);
+}
+
+.btn-constellation-ghost[hidden] {
+  display: none;
+}
+
+.constellation-btn-icon .icon-svg {
+  width: 13px;
+  height: 13px;
 }
 
 /* ==========================================================================
@@ -6138,6 +6521,12 @@ body.is-opened .music-player {
   border-color: var(--brass);
 }
 
+.music-icon-btn.is-active {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--espresso);
+}
+
 .music-icon-btn .icon-svg { width: 13px; height: 13px; }
 .music-icon-btn[hidden] { display: none; }
 
@@ -6632,6 +7021,13 @@ html[data-site-mode='midnight'] .ow-reader-close,
 html[data-site-mode='midnight'] .ow-reader-next { color: var(--cream); border-color: var(--line-dark-strong); }
 html[data-site-mode='midnight'] .ow-reader-foot { border-top-color: var(--line-dark); }
 html[data-site-mode='midnight'] .ow-reader-count { color: var(--cream-soft); }
+html[data-site-mode='midnight'] .scratch-heading,
+html[data-site-mode='midnight'] .scratch-secret-title { color: var(--cream); }
+html[data-site-mode='midnight'] .scratch-card { background-color: #231B16; border-color: rgba(212, 163, 115, 0.28); box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.68); }
+html[data-site-mode='midnight'] .scratch-secret-kicker { color: var(--brass); }
+html[data-site-mode='midnight'] .scratch-secret-body,
+html[data-site-mode='midnight'] .scratch-hint { color: var(--cream-muted); }
+html[data-site-mode='midnight'] .btn-scratch-ghost { color: var(--cream); border-color: var(--line-dark-strong); }
 html[data-site-mode='midnight'] .reply-textarea {
   color: var(--cream);
   background: transparent repeating-linear-gradient(180deg, transparent 0 33px, rgba(212, 163, 115, 0.14) 33px 34px);
@@ -7021,7 +7417,9 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
 .js .reply-wrap[data-reveal],
 .js .final-epilogue[data-reveal],
 .js .finale-keepsake[data-reveal],
-.js .wishes-affirmation[data-reveal] {
+.js .wishes-affirmation[data-reveal],
+.js .scratch-wrap[data-reveal],
+.js .constellation-box[data-reveal] {
   opacity: 0;
   transform: perspective(1150px) rotateX(4deg) translateY(30px) scale(0.98);
   filter: blur(3px);
@@ -7039,7 +7437,9 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
 .js .reply-wrap[data-reveal].is-visible,
 .js .final-epilogue[data-reveal].is-visible,
 .js .finale-keepsake[data-reveal].is-visible,
-.js .wishes-affirmation[data-reveal].is-visible {
+.js .wishes-affirmation[data-reveal].is-visible,
+.js .scratch-wrap[data-reveal].is-visible,
+.js .constellation-box[data-reveal].is-visible {
   opacity: 1;
   transform: perspective(1150px) rotateX(0deg) translateY(0) scale(1);
   filter: blur(0);
@@ -7145,6 +7545,8 @@ html[data-site-mode='botanical'] .mode-swatch-dot { background-color: #93B594; }
   .js .finale-keepsake[data-reveal] .brass-corner,
   .js .flip-cheer-card[data-reveal],
   .js .wishes-affirmation[data-reveal],
+  .js .scratch-wrap[data-reveal],
+  .js .constellation-box[data-reveal],
   .js .finale-char,
   .js .finale-stage.is-writing .finale-char,
   .js .finale-sub,

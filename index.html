@@ -140,6 +140,19 @@
       </div>
 
       <div class="topbar-actions">
+        <button
+          type="button"
+          id="story-mode-btn"
+          class="story-btn"
+          aria-pressed="false"
+          aria-label="Jalankan atau jeda mode cerita otomatis"
+          title="Mode Cerita: gulir otomatis perlahan"
+        >
+          <span class="story-btn-icon story-icon-play" data-icon="play" aria-hidden="true"></span>
+          <span class="story-btn-icon story-icon-pause" data-icon="pause" aria-hidden="true"></span>
+          <span class="story-btn-label" id="story-btn-label">Cerita</span>
+        </button>
+
         <div class="mode-picker" id="mode-picker">
           <button
             type="button"
@@ -1110,6 +1123,37 @@
         </header>
         <div id="openwhen-grid" class="openwhen-grid"></div>
         <p class="openwhen-progress" id="openwhen-progress" aria-live="polite"></p>
+
+        <!-- KARTU GOSOK FOIL EMAS — SCRATCH-TO-REVEAL SECRET NOTE -->
+        <div class="scratch-wrap" id="scratch-wrap" data-reveal>
+          <div class="scratch-head">
+            <p class="eyebrow">Bonus Kecil &middot; Kartu Foil Emas</p>
+            <h3 class="scratch-heading">Gosok Pelan untuk Membuka Pesan Rahasia</h3>
+          </div>
+
+          <div class="scratch-card" id="scratch-card">
+            <div class="scratch-secret" aria-live="polite">
+              <p class="scratch-secret-kicker" id="scratch-kicker">Pesan Rahasia Terbuka</p>
+              <h4 class="scratch-secret-title" id="scratch-title">Terima kasih sudah tetap jadi Nanda yang hangat.</h4>
+              <p class="scratch-secret-body" id="scratch-body">
+                Di hari apa pun yang lagi kamu jalani &mdash; entah lagi semangat, lagi capek, atau lagi diam-diam mikirin banyak hal &mdash; ingat selalu kalau kehadiranmu berarti banget dan selalu ada doa baik buat kamu.
+              </p>
+            </div>
+            <canvas
+              id="scratch-canvas"
+              class="scratch-canvas"
+              aria-label="Area gosok lapisan foil emas"
+            ></canvas>
+          </div>
+
+          <div class="scratch-footer">
+            <span class="scratch-hint" id="scratch-hint">Geser jari atau kursor di atas foil emas</span>
+            <div class="scratch-actions">
+              <button type="button" id="scratch-reveal-btn" class="btn-scratch-ghost">Buka Langsung</button>
+              <button type="button" id="scratch-reset-btn" class="btn-scratch-ghost" hidden>Tutup Foil Lagi</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1195,6 +1239,37 @@
             &ldquo;Kamu pantas dapat hari-hari yang tenang, pencapaian yang membanggakan, dan rasa bahagia yang utuh. Pelan-pelan aja, tapi jangan pernah berhenti percaya sama dirimu sendiri.&rdquo;
           </p>
         </aside>
+
+        <!-- LANGIT BINTANG HARAPAN — INTERACTIVE CONSTELLATION WISHES -->
+        <div class="constellation-box" id="constellation-box" data-reveal>
+          <div class="constellation-head">
+            <p class="constellation-kicker">Langit Harapan &middot; Sentuh Langitnya</p>
+            <h3 class="constellation-title">Nyalakan Bintang untuk Setiap Doa Baik</h3>
+          </div>
+
+          <div class="constellation-sky-wrap">
+            <canvas
+              id="constellation-canvas"
+              class="constellation-canvas"
+              aria-label="Kanvas langit malam interaktif untuk menyalakan bintang doa"
+            ></canvas>
+            <span class="constellation-count" id="constellation-count">0 / 10 bintang</span>
+          </div>
+
+          <p class="constellation-wish" id="constellation-wish" aria-live="polite">
+            Sentuh titik mana saja di langit malam ini untuk menyalakan bintang pertama, Nanda.
+          </p>
+
+          <div class="constellation-actions">
+            <button type="button" id="constellation-add-btn" class="btn-constellation">
+              <span class="constellation-btn-icon" data-icon="star" aria-hidden="true"></span>
+              <span>Nyalakan Bintang</span>
+            </button>
+            <button type="button" id="constellation-reset-btn" class="btn-constellation-ghost" hidden>
+              Ulangi Langit
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1431,6 +1506,10 @@
                   <span>Ungkapan Lain</span>
                   <span class="finale-next-icon" data-icon="sparkles" aria-hidden="true"></span>
                 </button>
+                <button type="button" class="btn-finale-next" id="finale-download-btn" aria-label="Simpan kartu kenangan sebagai gambar">
+                  <span class="finale-next-icon" data-icon="download" aria-hidden="true"></span>
+                  <span id="finale-download-label">Simpan Kartu</span>
+                </button>
               </div>
             </div>
           </div>
@@ -1484,6 +1563,17 @@
     </div>
 
     <div class="music-controls">
+      <button
+        type="button"
+        id="music-rain-btn"
+        class="music-icon-btn"
+        aria-pressed="false"
+        aria-label="Nyalakan atau matikan suara hujan pelan"
+        title="Suara hujan pelan"
+      >
+        <span data-icon="cloud-rain" aria-hidden="true"></span>
+      </button>
+
       <button
         type="button"
         id="music-vol-btn"
